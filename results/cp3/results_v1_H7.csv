@@ -1,0 +1,130 @@
+basin_id,basin_name,regime,model,metric,value,ci90_low,ci90_high,seed_min,seed_max,n_seeds,n_days,n_events,threshold_def
+533,Isel at Bruehl,alpine (nival-glacial),persistence,NSE,0.7967400266841573,0.7637664097240505,0.8266797290307454,,,0,10499,,
+533,Isel at Bruehl,alpine (nival-glacial),persistence,KGE,0.8983750722311656,0.8818771460357098,0.9133415977937528,,,0,10499,,
+533,Isel at Bruehl,alpine (nival-glacial),persistence,RMSE,9.6250857463076,8.66981621612423,10.75061081129326,,,0,10499,,
+533,Isel at Bruehl,alpine (nival-glacial),persistence,POD_Q95,0.535645472061657,0.482948039555864,0.5853751275155337,,,0,10499,519.0,"95th/99th percentile of daily discharge, training years of the fold"
+533,Isel at Bruehl,alpine (nival-glacial),persistence,FAR_Q95,0.464354527938343,0.4146248724844663,0.517051960444136,,,0,10499,519.0,"95th/99th percentile of daily discharge, training years of the fold"
+533,Isel at Bruehl,alpine (nival-glacial),persistence,CSI_Q95,0.36578947368421055,0.3183464066143735,0.41380237300704487,,,0,10499,519.0,"95th/99th percentile of daily discharge, training years of the fold"
+533,Isel at Bruehl,alpine (nival-glacial),persistence,POD_Q99,0.2621359223300971,0.18386757325562572,0.335771995319552,,,0,10499,103.0,"95th/99th percentile of daily discharge, training years of the fold"
+533,Isel at Bruehl,alpine (nival-glacial),persistence,FAR_Q99,0.7378640776699029,0.664228004680448,0.8161324267443743,,,0,10499,103.0,"95th/99th percentile of daily discharge, training years of the fold"
+533,Isel at Bruehl,alpine (nival-glacial),persistence,CSI_Q99,0.15083798882681565,0.1012412913354921,0.2017584097859327,,,0,10499,103.0,"95th/99th percentile of daily discharge, training years of the fold"
+533,Isel at Bruehl,alpine (nival-glacial),persistence,peak_bias_Q99,-27.62827209789558,-31.81821937442775,-23.49865898620616,,,0,10499,103.0,"95th/99th percentile of daily discharge, training years of the fold"
+533,Isel at Bruehl,alpine (nival-glacial),climatology,NSE,0.7488546057213754,0.7216152058420013,0.7753420915170872,,,0,10499,,
+533,Isel at Bruehl,alpine (nival-glacial),climatology,KGE,0.8017279312304262,0.7641878597560442,0.8315110368965164,,,0,10499,,
+533,Isel at Bruehl,alpine (nival-glacial),climatology,RMSE,10.69895310874426,9.887680970781476,11.673717808290103,,,0,10499,,
+533,Isel at Bruehl,alpine (nival-glacial),climatology,POD_Q95,0.0,0.0,0.0,,,0,10499,519.0,"95th/99th percentile of daily discharge, training years of the fold"
+533,Isel at Bruehl,alpine (nival-glacial),climatology,FAR_Q95,,,,,,0,10499,519.0,"95th/99th percentile of daily discharge, training years of the fold"
+533,Isel at Bruehl,alpine (nival-glacial),climatology,CSI_Q95,0.0,0.0,0.0,,,0,10499,519.0,"95th/99th percentile of daily discharge, training years of the fold"
+533,Isel at Bruehl,alpine (nival-glacial),climatology,POD_Q99,0.0,0.0,0.0,,,0,10499,103.0,"95th/99th percentile of daily discharge, training years of the fold"
+533,Isel at Bruehl,alpine (nival-glacial),climatology,FAR_Q99,,,,,,0,10499,103.0,"95th/99th percentile of daily discharge, training years of the fold"
+533,Isel at Bruehl,alpine (nival-glacial),climatology,CSI_Q99,0.0,0.0,0.0,,,0,10499,103.0,"95th/99th percentile of daily discharge, training years of the fold"
+533,Isel at Bruehl,alpine (nival-glacial),climatology,peak_bias_Q99,-52.07606159864103,-53.81686121569737,-49.67532560560191,,,0,10499,103.0,"95th/99th percentile of daily discharge, training years of the fold"
+533,Isel at Bruehl,alpine (nival-glacial),rf,NSE,0.8894912467529782,0.8685800156484915,0.9077171429498629,0.8893202545880295,0.8896713784323335,3,10499,,
+533,Isel at Bruehl,alpine (nival-glacial),rf,KGE,0.9163795903827534,0.8896181056967207,0.9368937675726607,0.9159004744059837,0.9166482188666466,3,10499,,
+533,Isel at Bruehl,alpine (nival-glacial),rf,RMSE,7.0970346099086035,6.3484250757916145,7.9876459421325725,7.0912495848399955,7.102524668661586,3,10499,,
+533,Isel at Bruehl,alpine (nival-glacial),rf,POD_Q95,0.552344251766217,0.5010210719324137,0.6044009045616762,0.5510597302504817,0.5549132947976878,3,10499,519.0,"95th/99th percentile of daily discharge, training years of the fold"
+533,Isel at Bruehl,alpine (nival-glacial),rf,FAR_Q95,0.2827300258566315,0.23032816122703764,0.3362331553521485,0.28,0.286783042394015,3,10499,519.0,"95th/99th percentile of daily discharge, training years of the fold"
+533,Isel at Bruehl,alpine (nival-glacial),rf,CSI_Q95,0.4535904319583523,0.40840119970817906,0.5025843140405135,0.45110410094637227,0.45641838351822506,3,10499,519.0,"95th/99th percentile of daily discharge, training years of the fold"
+533,Isel at Bruehl,alpine (nival-glacial),rf,POD_Q99,0.19093851132686082,0.11764705882352941,0.2545540308747855,0.18446601941747573,0.1941747572815534,3,10499,103.0,"95th/99th percentile of daily discharge, training years of the fold"
+533,Isel at Bruehl,alpine (nival-glacial),rf,FAR_Q99,0.2804232804232804,0.14285714285714285,0.4444444444444444,0.25925925925925924,0.2962962962962963,3,10499,103.0,"95th/99th percentile of daily discharge, training years of the fold"
+533,Isel at Bruehl,alpine (nival-glacial),rf,CSI_Q99,0.17772317772317772,0.1111111111111111,0.23751024590163927,0.17117117117117117,0.18181818181818182,3,10499,103.0,"95th/99th percentile of daily discharge, training years of the fold"
+533,Isel at Bruehl,alpine (nival-glacial),rf,peak_bias_Q99,-30.767008087885902,-34.09639239061335,-26.8220741648236,-30.966889655518433,-30.63131775250131,3,10499,103.0,"95th/99th percentile of daily discharge, training years of the fold"
+533,Isel at Bruehl,alpine (nival-glacial),lstm,NSE,0.8914913727916285,0.8729324518005012,0.908172999432385,0.890483176981064,0.8925576376993577,3,10499,,
+533,Isel at Bruehl,alpine (nival-glacial),lstm,KGE,0.909637130369633,0.8766473187534997,0.9389879887459814,0.900535340290051,0.926524026057536,3,10499,,
+533,Isel at Bruehl,alpine (nival-glacial),lstm,RMSE,7.032463608223913,6.3372178331254565,7.848796957954402,6.997879329271151,7.065112692287864,3,10499,,
+533,Isel at Bruehl,alpine (nival-glacial),lstm,POD_Q95,0.5722543352601156,0.49901111835513107,0.6499115456238361,0.5414258188824663,0.6146435452793835,3,10499,519.0,"95th/99th percentile of daily discharge, training years of the fold"
+533,Isel at Bruehl,alpine (nival-glacial),lstm,FAR_Q95,0.28234761382411094,0.21067378277153556,0.3654308469062255,0.2446236559139785,0.33541666666666664,3,10499,519.0,"95th/99th percentile of daily discharge, training years of the fold"
+533,Isel at Bruehl,alpine (nival-glacial),lstm,CSI_Q95,0.4651244615879138,0.4145164549354444,0.5173456375998592,0.460655737704918,0.46911764705882353,3,10499,519.0,"95th/99th percentile of daily discharge, training years of the fold"
+533,Isel at Bruehl,alpine (nival-glacial),lstm,POD_Q99,0.11326860841423947,0.03409090909090909,0.1923253352152434,0.08737864077669903,0.14563106796116504,3,10499,103.0,"95th/99th percentile of daily discharge, training years of the fold"
+533,Isel at Bruehl,alpine (nival-glacial),lstm,FAR_Q99,0.3991285403050109,0.2727272727272727,0.6086956521739131,0.35294117647058826,0.4444444444444444,3,10499,103.0,"95th/99th percentile of daily discharge, training years of the fold"
+533,Isel at Bruehl,alpine (nival-glacial),lstm,CSI_Q99,0.10464034038026859,0.03296703296703297,0.17334013605442175,0.08256880733944955,0.13043478260869565,3,10499,103.0,"95th/99th percentile of daily discharge, training years of the fold"
+533,Isel at Bruehl,alpine (nival-glacial),lstm,peak_bias_Q99,-31.489526215664608,-35.26806375163433,-27.222530478543902,-32.668371617456295,-29.900190857115824,3,10499,103.0,"95th/99th percentile of daily discharge, training years of the fold"
+533,Isel at Bruehl,alpine (nival-glacial),lstm_minus_rf,NSE,0.002000126038650296,-0.0010566952173729992,0.005383812770323825,,,3,10499,,
+533,Isel at Bruehl,alpine (nival-glacial),lstm_minus_rf,CSI_Q95,0.011534029629561515,-0.007792133805028428,0.031129643024752414,,,3,10499,519.0,"95th/99th percentile of daily discharge, training years of the fold"
+533,Isel at Bruehl,alpine (nival-glacial),lstm_minus_rf,CSI_Q99,-0.07308283734290913,-0.16035400959828083,0.024643721397523344,,,3,10499,103.0,"95th/99th percentile of daily discharge, training years of the fold"
+332,Traisen at Windpassing,hill (pluvio-nival),persistence,NSE,0.10930641847481515,-0.018440293834201336,0.25697016820448954,,,0,10499,,
+332,Traisen at Windpassing,hill (pluvio-nival),persistence,KGE,0.554656982914995,0.49088342613755076,0.6284860249664445,,,0,10499,,
+332,Traisen at Windpassing,hill (pluvio-nival),persistence,RMSE,13.20423541628081,10.51116237007299,16.084519021982274,,,0,10499,,
+332,Traisen at Windpassing,hill (pluvio-nival),persistence,POD_Q95,0.4906716417910448,0.4133134328358209,0.5564268418341061,,,0,10499,536.0,"95th/99th percentile of daily discharge, training years of the fold"
+332,Traisen at Windpassing,hill (pluvio-nival),persistence,FAR_Q95,0.5093283582089553,0.4435731581658938,0.5866865671641791,,,0,10499,536.0,"95th/99th percentile of daily discharge, training years of the fold"
+332,Traisen at Windpassing,hill (pluvio-nival),persistence,CSI_Q95,0.32509270704573545,0.2604883959853534,0.3854510882197309,,,0,10499,536.0,"95th/99th percentile of daily discharge, training years of the fold"
+332,Traisen at Windpassing,hill (pluvio-nival),persistence,POD_Q99,0.29357798165137616,0.1797752808988764,0.38400289855072467,,,0,10499,109.0,"95th/99th percentile of daily discharge, training years of the fold"
+332,Traisen at Windpassing,hill (pluvio-nival),persistence,FAR_Q99,0.7064220183486238,0.6159971014492753,0.8202247191011236,,,0,10499,109.0,"95th/99th percentile of daily discharge, training years of the fold"
+332,Traisen at Windpassing,hill (pluvio-nival),persistence,CSI_Q99,0.17204301075268819,0.09876543209876543,0.23762598232917462,,,0,10499,109.0,"95th/99th percentile of daily discharge, training years of the fold"
+332,Traisen at Windpassing,hill (pluvio-nival),persistence,peak_bias_Q99,-50.1017190339642,-62.43457881968037,-40.39746985928898,,,0,10499,109.0,"95th/99th percentile of daily discharge, training years of the fold"
+332,Traisen at Windpassing,hill (pluvio-nival),climatology,NSE,0.04831250756192995,0.01398177397133158,0.08529399127423068,,,0,10499,,
+332,Traisen at Windpassing,hill (pluvio-nival),climatology,KGE,-0.0737137265885699,-0.13550136654426279,0.0009771901954540065,,,0,10499,,
+332,Traisen at Windpassing,hill (pluvio-nival),climatology,RMSE,13.648856826759307,11.368334762947269,15.874775665952377,,,0,10499,,
+332,Traisen at Windpassing,hill (pluvio-nival),climatology,POD_Q95,0.0,0.0,0.0,,,0,10499,536.0,"95th/99th percentile of daily discharge, training years of the fold"
+332,Traisen at Windpassing,hill (pluvio-nival),climatology,FAR_Q95,,,,,,0,10499,536.0,"95th/99th percentile of daily discharge, training years of the fold"
+332,Traisen at Windpassing,hill (pluvio-nival),climatology,CSI_Q95,0.0,0.0,0.0,,,0,10499,536.0,"95th/99th percentile of daily discharge, training years of the fold"
+332,Traisen at Windpassing,hill (pluvio-nival),climatology,POD_Q99,0.0,0.0,0.0,,,0,10499,109.0,"95th/99th percentile of daily discharge, training years of the fold"
+332,Traisen at Windpassing,hill (pluvio-nival),climatology,FAR_Q99,,,,,,0,10499,109.0,"95th/99th percentile of daily discharge, training years of the fold"
+332,Traisen at Windpassing,hill (pluvio-nival),climatology,CSI_Q99,0.0,0.0,0.0,,,0,10499,109.0,"95th/99th percentile of daily discharge, training years of the fold"
+332,Traisen at Windpassing,hill (pluvio-nival),climatology,peak_bias_Q99,-85.4504381349492,-87.48359942177623,-83.27540454085457,,,0,10499,109.0,"95th/99th percentile of daily discharge, training years of the fold"
+332,Traisen at Windpassing,hill (pluvio-nival),rf,NSE,0.4275668755418418,0.3659673899164513,0.5017173220803199,0.4251657115438491,0.4296483511466591,3,10499,,
+332,Traisen at Windpassing,hill (pluvio-nival),rf,KGE,0.501718448674286,0.4306996418247135,0.5836901200878194,0.5003256215226233,0.5027924185007214,3,10499,,
+332,Traisen at Windpassing,hill (pluvio-nival),rf,RMSE,10.585488693790614,8.544423202617535,12.755029940215437,10.566239442100166,10.607680492206967,3,10499,,
+332,Traisen at Windpassing,hill (pluvio-nival),rf,POD_Q95,0.5006218905472637,0.42388318755408666,0.5665826671582133,0.498134328358209,0.503731343283582,3,10499,536.0,"95th/99th percentile of daily discharge, training years of the fold"
+332,Traisen at Windpassing,hill (pluvio-nival),rf,FAR_Q95,0.3983476162098815,0.3394272210794397,0.4618047326322025,0.39503386004514673,0.4013452914798206,3,10499,536.0,"95th/99th percentile of daily discharge, training years of the fold"
+332,Traisen at Windpassing,hill (pluvio-nival),rf,CSI_Q95,0.3759942823233962,0.31556670138116744,0.43375760490851695,0.3734265734265734,0.3776223776223776,3,10499,536.0,"95th/99th percentile of daily discharge, training years of the fold"
+332,Traisen at Windpassing,hill (pluvio-nival),rf,POD_Q99,0.13455657492354742,0.07894736842105263,0.17687336473050758,0.12844036697247707,0.14678899082568808,3,10499,109.0,"95th/99th percentile of daily discharge, training years of the fold"
+332,Traisen at Windpassing,hill (pluvio-nival),rf,FAR_Q99,0.3808695652173913,0.2222222222222222,0.5555555555555556,0.36,0.391304347826087,3,10499,109.0,"95th/99th percentile of daily discharge, training years of the fold"
+332,Traisen at Windpassing,hill (pluvio-nival),rf,CSI_Q99,0.12429378531073447,0.07317073170731707,0.16463773314203728,0.11864406779661017,0.13559322033898305,3,10499,109.0,"95th/99th percentile of daily discharge, training years of the fold"
+332,Traisen at Windpassing,hill (pluvio-nival),rf,peak_bias_Q99,-63.40556970773297,-69.01047581414076,-58.73298245223709,-63.625887271654996,-63.23158842336756,3,10499,109.0,"95th/99th percentile of daily discharge, training years of the fold"
+332,Traisen at Windpassing,hill (pluvio-nival),lstm,NSE,0.410132777822295,0.3495029935088529,0.4861312373486624,0.4017075844570851,0.4177432962032025,3,10499,,
+332,Traisen at Windpassing,hill (pluvio-nival),lstm,KGE,0.4859253630845135,0.40564289598153497,0.579358546913459,0.4696820957275619,0.49562968207394986,3,10499,,
+332,Traisen at Windpassing,hill (pluvio-nival),lstm,RMSE,10.745323557844037,8.63687637132283,12.908378105838876,10.675945450588367,10.821958047934269,3,10499,,
+332,Traisen at Windpassing,hill (pluvio-nival),lstm,POD_Q95,0.48383084577114427,0.3970836985014679,0.5633858707802369,0.4701492537313433,0.503731343283582,3,10499,536.0,"95th/99th percentile of daily discharge, training years of the fold"
+332,Traisen at Windpassing,hill (pluvio-nival),lstm,FAR_Q95,0.38646103402359727,0.3373725203845686,0.4493721384325343,0.36476426799007444,0.4,3,10499,536.0,"95th/99th percentile of daily discharge, training years of the fold"
+332,Traisen at Windpassing,hill (pluvio-nival),lstm,CSI_Q95,0.37066167083173185,0.3056473476147757,0.42879404801620635,0.35795454545454547,0.3792134831460674,3,10499,536.0,"95th/99th percentile of daily discharge, training years of the fold"
+332,Traisen at Windpassing,hill (pluvio-nival),lstm,POD_Q99,0.10703363914373089,0.04225352112676056,0.16923076923076924,0.07339449541284404,0.12844036697247707,3,10499,109.0,"95th/99th percentile of daily discharge, training years of the fold"
+332,Traisen at Windpassing,hill (pluvio-nival),lstm,FAR_Q99,0.5078904991948471,0.2916666666666667,0.7368421052631579,0.43478260869565216,0.5555555555555556,3,10499,109.0,"95th/99th percentile of daily discharge, training years of the fold"
+332,Traisen at Windpassing,hill (pluvio-nival),lstm,CSI_Q99,0.09615686274509803,0.03895473458580255,0.14912523020257826,0.06722689075630252,0.112,3,10499,109.0,"95th/99th percentile of daily discharge, training years of the fold"
+332,Traisen at Windpassing,hill (pluvio-nival),lstm,peak_bias_Q99,-65.04421789340999,-70.8802718637685,-59.67648473088653,-66.65033766969982,-63.67215347172951,3,10499,109.0,"95th/99th percentile of daily discharge, training years of the fold"
+332,Traisen at Windpassing,hill (pluvio-nival),lstm_minus_rf,NSE,-0.017434097719546793,-0.02936118344195299,-0.004425703209553028,,,3,10499,,
+332,Traisen at Windpassing,hill (pluvio-nival),lstm_minus_rf,CSI_Q95,-0.005332611491664363,-0.02330713127447634,0.011311021104869557,,,3,10499,536.0,"95th/99th percentile of daily discharge, training years of the fold"
+332,Traisen at Windpassing,hill (pluvio-nival),lstm_minus_rf,CSI_Q99,-0.028136922565636435,-0.07368812138505644,0.022949515592646443,,,3,10499,109.0,"95th/99th percentile of daily discharge, training years of the fold"
+195,Aschach at Kropfmuehle,lowland (pluvial),persistence,NSE,-0.18088703188759703,-0.336569713778305,-0.005509684603590156,,,0,10499,,
+195,Aschach at Kropfmuehle,lowland (pluvial),persistence,KGE,0.4095756932686824,0.33208136228440577,0.49734432858185385,,,0,10499,,
+195,Aschach at Kropfmuehle,lowland (pluvial),persistence,RMSE,7.829851866124415,6.73528529730596,9.06854938057781,,,0,10499,,
+195,Aschach at Kropfmuehle,lowland (pluvial),persistence,POD_Q95,0.3533834586466165,0.3003779636429575,0.403189772645772,,,0,10499,532.0,"95th/99th percentile of daily discharge, training years of the fold"
+195,Aschach at Kropfmuehle,lowland (pluvial),persistence,FAR_Q95,0.6466165413533834,0.5981518291725545,0.6993351960044811,,,0,10499,532.0,"95th/99th percentile of daily discharge, training years of the fold"
+195,Aschach at Kropfmuehle,lowland (pluvial),persistence,CSI_Q95,0.2146118721461187,0.1769308402779495,0.25194154852780803,,,0,10499,532.0,"95th/99th percentile of daily discharge, training years of the fold"
+195,Aschach at Kropfmuehle,lowland (pluvial),persistence,POD_Q99,0.11320754716981132,0.021041666666666667,0.20834832134292566,,,0,10499,106.0,"95th/99th percentile of daily discharge, training years of the fold"
+195,Aschach at Kropfmuehle,lowland (pluvial),persistence,FAR_Q99,0.8867924528301887,0.7916516786570743,0.9789583333333334,,,0,10499,106.0,"95th/99th percentile of daily discharge, training years of the fold"
+195,Aschach at Kropfmuehle,lowland (pluvial),persistence,CSI_Q99,0.06,0.010632698768197089,0.11628840945176053,,,0,10499,106.0,"95th/99th percentile of daily discharge, training years of the fold"
+195,Aschach at Kropfmuehle,lowland (pluvial),persistence,peak_bias_Q99,-73.19444715304458,-83.58971276714641,-62.39557719062961,,,0,10499,106.0,"95th/99th percentile of daily discharge, training years of the fold"
+195,Aschach at Kropfmuehle,lowland (pluvial),climatology,NSE,0.06244235772511164,0.04394174922725877,0.08267347617621279,,,0,10499,,
+195,Aschach at Kropfmuehle,lowland (pluvial),climatology,KGE,-0.04818649971562894,-0.08378490491219359,-0.009177730066573079,,,0,10499,,
+195,Aschach at Kropfmuehle,lowland (pluvial),climatology,RMSE,6.976672843121143,6.124942413041122,7.867611912556171,,,0,10499,,
+195,Aschach at Kropfmuehle,lowland (pluvial),climatology,POD_Q95,0.0,0.0,0.0,,,0,10499,532.0,"95th/99th percentile of daily discharge, training years of the fold"
+195,Aschach at Kropfmuehle,lowland (pluvial),climatology,FAR_Q95,,,,,,0,10499,532.0,"95th/99th percentile of daily discharge, training years of the fold"
+195,Aschach at Kropfmuehle,lowland (pluvial),climatology,CSI_Q95,0.0,0.0,0.0,,,0,10499,532.0,"95th/99th percentile of daily discharge, training years of the fold"
+195,Aschach at Kropfmuehle,lowland (pluvial),climatology,POD_Q99,0.0,0.0,0.0,,,0,10499,106.0,"95th/99th percentile of daily discharge, training years of the fold"
+195,Aschach at Kropfmuehle,lowland (pluvial),climatology,FAR_Q99,,,,,,0,10499,106.0,"95th/99th percentile of daily discharge, training years of the fold"
+195,Aschach at Kropfmuehle,lowland (pluvial),climatology,CSI_Q99,0.0,0.0,0.0,,,0,10499,106.0,"95th/99th percentile of daily discharge, training years of the fold"
+195,Aschach at Kropfmuehle,lowland (pluvial),climatology,peak_bias_Q99,-89.8724381536214,-90.80952373672164,-88.83636769812055,,,0,10499,106.0,"95th/99th percentile of daily discharge, training years of the fold"
+195,Aschach at Kropfmuehle,lowland (pluvial),rf,NSE,0.26339709323695254,0.2166008155626556,0.3117362772188859,0.2611306040511714,0.26592115771009717,3,10499,,
+195,Aschach at Kropfmuehle,lowland (pluvial),rf,KGE,0.3180758336534886,0.2578495191411004,0.374576493334363,0.3171825013882885,0.3192229861770689,3,10499,,
+195,Aschach at Kropfmuehle,lowland (pluvial),rf,RMSE,6.183946121052269,5.3628953435721165,7.097509446380747,6.1733474747415285,6.193458161975063,3,10499,,
+195,Aschach at Kropfmuehle,lowland (pluvial),rf,POD_Q95,0.3233082706766917,0.2662715880117381,0.37716048742546016,0.32142857142857145,0.325187969924812,3,10499,532.0,"95th/99th percentile of daily discharge, training years of the fold"
+195,Aschach at Kropfmuehle,lowland (pluvial),rf,FAR_Q95,0.5838491723070289,0.5280180024979543,0.6417928386911596,0.5815085158150851,0.5871121718377088,3,10499,532.0,"95th/99th percentile of daily discharge, training years of the fold"
+195,Aschach at Kropfmuehle,lowland (pluvial),rf,CSI_Q95,0.22241394065286516,0.18366921177372203,0.26039185217272487,0.22178988326848248,0.2230869001297017,3,10499,532.0,"95th/99th percentile of daily discharge, training years of the fold"
+195,Aschach at Kropfmuehle,lowland (pluvial),rf,POD_Q99,0.0,0.0,0.0,0.0,0.0,3,10499,106.0,"95th/99th percentile of daily discharge, training years of the fold"
+195,Aschach at Kropfmuehle,lowland (pluvial),rf,FAR_Q99,1.0,1.0,1.0,1.0,1.0,3,10499,106.0,"95th/99th percentile of daily discharge, training years of the fold"
+195,Aschach at Kropfmuehle,lowland (pluvial),rf,CSI_Q99,0.0,0.0,0.0,0.0,0.0,3,10499,106.0,"95th/99th percentile of daily discharge, training years of the fold"
+195,Aschach at Kropfmuehle,lowland (pluvial),rf,peak_bias_Q99,-78.7033251845625,-82.32870850996431,-74.9185892328041,-78.81514952030473,-78.57927895768093,3,10499,106.0,"95th/99th percentile of daily discharge, training years of the fold"
+195,Aschach at Kropfmuehle,lowland (pluvial),lstm,NSE,0.2592671722466328,0.21292811650573132,0.30910038125242645,0.25501482847808676,0.26608570443084834,3,10499,,
+195,Aschach at Kropfmuehle,lowland (pluvial),lstm,KGE,0.32937208055808215,0.27081957792303757,0.3847260146873528,0.3218145975493759,0.3344363608061238,3,10499,,
+195,Aschach at Kropfmuehle,lowland (pluvial),lstm,RMSE,6.201229625828486,5.398220119006618,7.090994115602462,6.172655545649567,6.219037609749406,3,10499,,
+195,Aschach at Kropfmuehle,lowland (pluvial),lstm,POD_Q95,0.34899749373433586,0.28799539347408826,0.40656400853585256,0.34022556390977443,0.35714285714285715,3,10499,532.0,"95th/99th percentile of daily discharge, training years of the fold"
+195,Aschach at Kropfmuehle,lowland (pluvial),lstm,FAR_Q95,0.540391825743336,0.47001815214495074,0.609760716925351,0.5211640211640212,0.5581395348837209,3,10499,532.0,"95th/99th percentile of daily discharge, training years of the fold"
+195,Aschach at Kropfmuehle,lowland (pluvial),lstm,CSI_Q95,0.24724657917620566,0.20567232898650195,0.2858831900159805,0.24611398963730569,0.24828532235939643,3,10499,532.0,"95th/99th percentile of daily discharge, training years of the fold"
+195,Aschach at Kropfmuehle,lowland (pluvial),lstm,POD_Q99,0.03459119496855346,0.0,0.09757423117709431,0.018867924528301886,0.04716981132075472,3,10499,106.0,"95th/99th percentile of daily discharge, training years of the fold"
+195,Aschach at Kropfmuehle,lowland (pluvial),lstm,FAR_Q99,0.7356902356902357,0.5,1.0,0.6666666666666666,0.8181818181818182,3,10499,106.0,"95th/99th percentile of daily discharge, training years of the fold"
+195,Aschach at Kropfmuehle,lowland (pluvial),lstm,CSI_Q99,0.03149861012292026,0.0,0.08571428571428572,0.017391304347826087,0.04201680672268908,3,10499,106.0,"95th/99th percentile of daily discharge, training years of the fold"
+195,Aschach at Kropfmuehle,lowland (pluvial),lstm,peak_bias_Q99,-77.62421977093909,-81.67320415254208,-73.29956544625453,-78.34312847540482,-77.09534458106623,3,10499,106.0,"95th/99th percentile of daily discharge, training years of the fold"
+195,Aschach at Kropfmuehle,lowland (pluvial),lstm_minus_rf,NSE,-0.004129920990319724,-0.014508007574020142,0.005398169977132225,,,3,10499,,
+195,Aschach at Kropfmuehle,lowland (pluvial),lstm_minus_rf,CSI_Q95,0.0248326385233405,0.00802967518164973,0.03935941934955328,,,3,10499,532.0,"95th/99th percentile of daily discharge, training years of the fold"
+195,Aschach at Kropfmuehle,lowland (pluvial),lstm_minus_rf,CSI_Q99,0.03149861012292026,0.0,0.07299707964350383,,,3,10499,106.0,"95th/99th percentile of daily discharge, training years of the fold"

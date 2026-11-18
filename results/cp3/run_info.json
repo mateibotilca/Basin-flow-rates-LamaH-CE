@@ -1,0 +1,450 @@
+{
+  "mode": "cp3",
+  "git_commit": "d3342eec4c3f39a81aa4b6000d8d3f323ab468c7",
+  "git_dirty": false,
+  "neuralhydrology": "1.13.0",
+  "torch": "2.14.1",
+  "packages": {
+    "python": "3.10.0",
+    "numpy": "2.2.6",
+    "pandas": "2.3.3",
+    "scikit-learn": "1.7.2",
+    "matplotlib": "3.10.9",
+    "pyyaml": "6.0.3",
+    "platform": "macOS-26.6.2-arm64-arm-64bit"
+  },
+  "config_cp3": {
+    "cp2_config": "configs/cp2.yaml",
+    "results_dir": "results/cp3",
+    "nh_data": {
+      "data_dir": "data/nh",
+      "dynamic_inputs": [
+        "prec",
+        "2m_temp_mean",
+        "2m_temp_min",
+        "2m_temp_max",
+        "swe",
+        "volsw_123",
+        "q_obs",
+        "q_up_sum"
+      ],
+      "target": "q_t2",
+      "attributes_file": "A_basins_total_upstrm/1_attributes/Catchment_attributes.csv",
+      "static_attributes": [
+        "area_calc",
+        "elev_mean",
+        "slope_mean",
+        "strm_dens",
+        "forest_fra",
+        "glac_fra"
+      ]
+    },
+    "lstm_folds": {
+      "gap_after_days": 367
+    },
+    "lstm": {
+      "model": "cudalstm",
+      "head": "regression",
+      "output_activation": "linear",
+      "seq_length": 365,
+      "predict_last_n": 1,
+      "hidden_size": 64,
+      "output_dropout": 0.4,
+      "optimizer": "Adam",
+      "learning_rate": 0.001,
+      "batch_size": 256,
+      "epochs": 30,
+      "loss": "NSE",
+      "clip_gradient_norm": 1,
+      "device": "cpu",
+      "seeds": [
+        0,
+        1,
+        2
+      ],
+      "num_workers": 0,
+      "budget_minutes_per_run": 13,
+      "torch_threads": 4,
+      "runs_dir": "data/nh_runs"
+    },
+    "matched_rf": {
+      "representation": "A_engineered",
+      "seeds": [
+        0,
+        1,
+        2
+      ]
+    },
+    "evaluation": {
+      "clip_negative_predictions": true,
+      "peak_bias_threshold": "Q99",
+      "delta_metrics": [
+        "NSE",
+        "CSI_Q95",
+        "CSI_Q99"
+      ],
+      "threshold_def": "95th/99th percentile of daily discharge, training years of the fold"
+    }
+  },
+  "lstm_runs_same_commit": true,
+  "lstm_runs_commits": [
+    "d3342eec4c3f39a81aa4b6000d8d3f323ab468c7"
+  ],
+  "lstm_runs_all_clean": true,
+  "lstm_runs": [
+    {
+      "run": "lstm_f0_s0",
+      "fold": 0,
+      "seed": 0,
+      "git_commit": "d3342eec4c3f39a81aa4b6000d8d3f323ab468c7",
+      "git_dirty": false,
+      "finished": "2026-11-18T15:01:20",
+      "threads": 4,
+      "epochs": 30,
+      "n_train_samples": 25194,
+      "seconds": {
+        "init": 1.9,
+        "train": 742.3,
+        "test": 3.3,
+        "per_epoch": 24.74,
+        "total": 747.5
+      }
+    },
+    {
+      "run": "lstm_f1_s0",
+      "fold": 1,
+      "seed": 0,
+      "git_commit": "d3342eec4c3f39a81aa4b6000d8d3f323ab468c7",
+      "git_dirty": false,
+      "finished": "2026-11-18T15:13:36",
+      "threads": 4,
+      "epochs": 30,
+      "n_train_samples": 24819,
+      "seconds": {
+        "init": 0.2,
+        "train": 732.3,
+        "test": 3.3,
+        "per_epoch": 24.41,
+        "total": 735.7
+      }
+    },
+    {
+      "run": "lstm_f2_s0",
+      "fold": 2,
+      "seed": 0,
+      "git_commit": "d3342eec4c3f39a81aa4b6000d8d3f323ab468c7",
+      "git_dirty": false,
+      "finished": "2026-11-18T15:25:52",
+      "threads": 4,
+      "epochs": 30,
+      "n_train_samples": 24816,
+      "seconds": {
+        "init": 0.2,
+        "train": 733.4,
+        "test": 2.9,
+        "per_epoch": 24.45,
+        "total": 736.5
+      }
+    },
+    {
+      "run": "lstm_f3_s0",
+      "fold": 3,
+      "seed": 0,
+      "git_commit": "d3342eec4c3f39a81aa4b6000d8d3f323ab468c7",
+      "git_dirty": false,
+      "finished": "2026-11-18T15:38:09",
+      "threads": 4,
+      "epochs": 30,
+      "n_train_samples": 24819,
+      "seconds": {
+        "init": 0.3,
+        "train": 733.0,
+        "test": 3.4,
+        "per_epoch": 24.43,
+        "total": 736.6
+      }
+    },
+    {
+      "run": "lstm_f4_s0",
+      "fold": 4,
+      "seed": 0,
+      "git_commit": "d3342eec4c3f39a81aa4b6000d8d3f323ab468c7",
+      "git_dirty": false,
+      "finished": "2026-11-18T15:50:28",
+      "threads": 4,
+      "epochs": 30,
+      "n_train_samples": 24819,
+      "seconds": {
+        "init": 0.2,
+        "train": 735.9,
+        "test": 3.1,
+        "per_epoch": 24.53,
+        "total": 739.2
+      }
+    },
+    {
+      "run": "lstm_f5_s0",
+      "fold": 5,
+      "seed": 0,
+      "git_commit": "d3342eec4c3f39a81aa4b6000d8d3f323ab468c7",
+      "git_dirty": false,
+      "finished": "2026-11-18T16:03:52",
+      "threads": 4,
+      "epochs": 30,
+      "n_train_samples": 27018,
+      "seconds": {
+        "init": 0.2,
+        "train": 801.2,
+        "test": 2.6,
+        "per_epoch": 26.71,
+        "total": 804.0
+      }
+    },
+    {
+      "run": "lstm_f0_s1",
+      "fold": 0,
+      "seed": 1,
+      "git_commit": "d3342eec4c3f39a81aa4b6000d8d3f323ab468c7",
+      "git_dirty": false,
+      "finished": "2026-11-18T16:37:33",
+      "threads": 4,
+      "epochs": 30,
+      "n_train_samples": 25194,
+      "seconds": {
+        "init": 1.9,
+        "train": 746.5,
+        "test": 3.9,
+        "per_epoch": 24.88,
+        "total": 752.3
+      }
+    },
+    {
+      "run": "lstm_f1_s1",
+      "fold": 1,
+      "seed": 1,
+      "git_commit": "d3342eec4c3f39a81aa4b6000d8d3f323ab468c7",
+      "git_dirty": false,
+      "finished": "2026-11-18T16:49:49",
+      "threads": 4,
+      "epochs": 30,
+      "n_train_samples": 24819,
+      "seconds": {
+        "init": 0.2,
+        "train": 732.7,
+        "test": 3.4,
+        "per_epoch": 24.42,
+        "total": 736.3
+      }
+    },
+    {
+      "run": "lstm_f2_s1",
+      "fold": 2,
+      "seed": 1,
+      "git_commit": "d3342eec4c3f39a81aa4b6000d8d3f323ab468c7",
+      "git_dirty": false,
+      "finished": "2026-11-18T17:02:06",
+      "threads": 4,
+      "epochs": 30,
+      "n_train_samples": 24816,
+      "seconds": {
+        "init": 0.2,
+        "train": 733.4,
+        "test": 3.2,
+        "per_epoch": 24.45,
+        "total": 736.8
+      }
+    },
+    {
+      "run": "lstm_f3_s1",
+      "fold": 3,
+      "seed": 1,
+      "git_commit": "d3342eec4c3f39a81aa4b6000d8d3f323ab468c7",
+      "git_dirty": false,
+      "finished": "2026-11-18T17:14:24",
+      "threads": 4,
+      "epochs": 30,
+      "n_train_samples": 24819,
+      "seconds": {
+        "init": 0.2,
+        "train": 733.8,
+        "test": 3.7,
+        "per_epoch": 24.46,
+        "total": 737.7
+      }
+    },
+    {
+      "run": "lstm_f4_s1",
+      "fold": 4,
+      "seed": 1,
+      "git_commit": "d3342eec4c3f39a81aa4b6000d8d3f323ab468c7",
+      "git_dirty": false,
+      "finished": "2026-11-18T17:26:41",
+      "threads": 4,
+      "epochs": 30,
+      "n_train_samples": 24819,
+      "seconds": {
+        "init": 0.2,
+        "train": 733.3,
+        "test": 3.5,
+        "per_epoch": 24.44,
+        "total": 737.1
+      }
+    },
+    {
+      "run": "lstm_f5_s1",
+      "fold": 5,
+      "seed": 1,
+      "git_commit": "d3342eec4c3f39a81aa4b6000d8d3f323ab468c7",
+      "git_dirty": false,
+      "finished": "2026-11-18T17:40:04",
+      "threads": 4,
+      "epochs": 30,
+      "n_train_samples": 27018,
+      "seconds": {
+        "init": 0.2,
+        "train": 800.6,
+        "test": 2.7,
+        "per_epoch": 26.69,
+        "total": 803.4
+      }
+    },
+    {
+      "run": "lstm_f0_s2",
+      "fold": 0,
+      "seed": 2,
+      "git_commit": "d3342eec4c3f39a81aa4b6000d8d3f323ab468c7",
+      "git_dirty": false,
+      "finished": "2026-11-18T18:08:23",
+      "threads": 4,
+      "epochs": 30,
+      "n_train_samples": 25194,
+      "seconds": {
+        "init": 1.9,
+        "train": 744.5,
+        "test": 3.7,
+        "per_epoch": 24.82,
+        "total": 750.0
+      }
+    },
+    {
+      "run": "lstm_f1_s2",
+      "fold": 1,
+      "seed": 2,
+      "git_commit": "d3342eec4c3f39a81aa4b6000d8d3f323ab468c7",
+      "git_dirty": false,
+      "finished": "2026-11-18T18:20:42",
+      "threads": 4,
+      "epochs": 30,
+      "n_train_samples": 24819,
+      "seconds": {
+        "init": 0.2,
+        "train": 735.2,
+        "test": 3.4,
+        "per_epoch": 24.51,
+        "total": 738.8
+      }
+    },
+    {
+      "run": "lstm_f2_s2",
+      "fold": 2,
+      "seed": 2,
+      "git_commit": "d3342eec4c3f39a81aa4b6000d8d3f323ab468c7",
+      "git_dirty": false,
+      "finished": "2026-11-18T18:33:00",
+      "threads": 4,
+      "epochs": 30,
+      "n_train_samples": 24816,
+      "seconds": {
+        "init": 0.2,
+        "train": 734.4,
+        "test": 3.2,
+        "per_epoch": 24.48,
+        "total": 737.7
+      }
+    },
+    {
+      "run": "lstm_f3_s2",
+      "fold": 3,
+      "seed": 2,
+      "git_commit": "d3342eec4c3f39a81aa4b6000d8d3f323ab468c7",
+      "git_dirty": false,
+      "finished": "2026-11-18T18:45:17",
+      "threads": 4,
+      "epochs": 30,
+      "n_train_samples": 24819,
+      "seconds": {
+        "init": 0.2,
+        "train": 734.1,
+        "test": 3.1,
+        "per_epoch": 24.47,
+        "total": 737.5
+      }
+    },
+    {
+      "run": "lstm_f4_s2",
+      "fold": 4,
+      "seed": 2,
+      "git_commit": "d3342eec4c3f39a81aa4b6000d8d3f323ab468c7",
+      "git_dirty": false,
+      "finished": "2026-11-18T18:57:35",
+      "threads": 4,
+      "epochs": 30,
+      "n_train_samples": 24819,
+      "seconds": {
+        "init": 0.2,
+        "train": 734.4,
+        "test": 3.3,
+        "per_epoch": 24.48,
+        "total": 737.9
+      }
+    },
+    {
+      "run": "lstm_f5_s2",
+      "fold": 5,
+      "seed": 2,
+      "git_commit": "d3342eec4c3f39a81aa4b6000d8d3f323ab468c7",
+      "git_dirty": false,
+      "finished": "2026-11-18T19:11:21",
+      "threads": 4,
+      "epochs": 30,
+      "n_train_samples": 27018,
+      "seconds": {
+        "init": 0.2,
+        "train": 822.7,
+        "test": 2.9,
+        "per_epoch": 27.42,
+        "total": 825.8
+      }
+    }
+  ],
+  "lstm_total_hours": 3.76,
+  "rf_seconds": 128.8,
+  "lstm_negative_predictions": {
+    "533": {
+      "0": 0,
+      "1": 0,
+      "2": 0
+    },
+    "332": {
+      "0": 0,
+      "1": 0,
+      "2": 0
+    },
+    "195": {
+      "0": 0,
+      "1": 6,
+      "2": 4
+    }
+  },
+  "test_days_dropped": {
+    "533": 93,
+    "332": 93,
+    "195": 93
+  },
+  "test_days_evaluated": {
+    "533": 10499,
+    "332": 10499,
+    "195": 10499
+  },
+  "runtime_s": 131.5
+}
