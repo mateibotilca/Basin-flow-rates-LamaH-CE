@@ -10,12 +10,15 @@ interpretation -> decision), one layer per checkpoint.
 ```
 configs/    basins.yaml - basins, inputs, paths (the only file you edit)
             cp2.yaml - CP2 protocol, features, baselines, metrics
+            cp3.yaml - CP3 LSTM v1, LSTM folds, matched RF, extra metrics
 src/data/   CP1 observation layer: readers, selection, ingestion, figures
 src/features/    CP2 samples, targets, representations A and B
 src/evaluation/  CP2 folds + hold-out guard, metrics + bootstrap, figures
 src/baselines/   CP2 persistence, climatology, Random Forest, entry point run_cp2
+src/learning/    CP3 NH export (representation C), LSTM folds, LSTM runs, evaluation
 tests/      smoke_test.py - runs the whole pipeline on fake data
             test_cp2.py - leakage and protocol tests (pytest)
+            test_cp3.py - CP3 alignment, LSTM folds, agreement with NeuralHydrology
 notebooks/  exploration only (nothing the results depend on)
 results/    tables and figures per checkpoint (results/cp1/ ...)
 paper/      article sources
@@ -104,6 +107,44 @@ is never loaded at CP2 (a guard raises unless `allow_holdout=True`, reserved for
 Thresholds (Q95, Q99), climatology and RF are fitted on each fold's training targets only.
 Metrics are computed once on the pooled test predictions of all folds, with 90 %
 intervals from a bootstrap over whole hydrological years.
+
+## CP3 - how to run (CPU, ~3.7 h of LSTM training on an M1, in sessions)
+
+CP3 trains one LSTM (NeuralHydrology `cudalstm`, fixed a priori, no tuning) on all three
+basins and compares it with persistence, climatology and RF on the same folds, training
+days and test days. Every decision is in `configs/cp3.yaml` (the rest comes from cp2.yaml).
+
+1. Install the new dependencies (`neuralhydrology`, `torch` CPU, `xarray`, `netCDF4`):
+   ```
+   pip install -r requirements.txt
+   ```
+2. Checks: `python -m tests.smoke_test` (now CP1 + CP2 + CP3) and `pytest -q`.
+3. Export representation C (NetCDF per basin + static attributes, outside git):
+   ```
+   python -m src.learning.export_nh --config configs/cp3.yaml     # -> data/nh/
+   ```
+4. Commit the code first (`run_info` must show `git_dirty: false`), then train. Runs
+   (6 folds x 3 seeds, ~12-13 min each with 4 torch threads) are resumable: run them in
+   sessions, on the charger, e.g. one seed (6 runs, ~75 min) per session:
+   ```
+   python -m src.learning.run_lstm --config configs/cp3.yaml --probe   # optional timing probe, 2 epochs
+   caffeinate -i python -m src.learning.run_lstm --config configs/cp3.yaml --max-runs 6
+   python -m src.learning.run_lstm --config configs/cp3.yaml --status  # done / missing runs
+   ```
+   NH run folders, generated NH configs and raw predictions go to `data/nh_runs/` (not in git).
+5. Evaluate (matched RF + baselines, metrics, paired bootstrap; a few minutes):
+   ```
+   python -m src.learning.evaluate_cp3 --config configs/cp3.yaml
+   ```
+   -> `results/cp3/results_v1_H7.csv`, `table_main.md`, `folds_cp3.csv`, `metrics_by_fold.csv`,
+      `run_info.json`, `preds/lstm_f<k>_s<seed>.csv`, `fig_delta.png/.pdf`
+
+LSTM folds: same 6 blocks as CP2; training targets before a block keep the CP2 32-day
+purge; training issue dates after a block start 367 days (seq_length + 2) after it, so no
+365-day input window contains a test-block day. RF, climatology and the thresholds are
+re-fitted on exactly the LSTM training days of each fold; all models are scored on the
+CP2 test days that have an LSTM prediction (the first block loses the days without 365
+days of history). CP2 numbers in `results/cp2/` are unchanged.
 
 ## Design decisions fixed at CP1
 

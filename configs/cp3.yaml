@@ -1,0 +1,74 @@
+# CP3 configuration: LSTM v1 (NeuralHydrology) vs. baselines on the same folds.
+# Everything not set here is inherited from the CP2 config (basins, development / hold-out
+# years, fold blocks, 32-day purge, thresholds, metrics, bootstrap).
+# The code reads every CP3 decision from this file; nothing below is tuned on test folds.
+
+cp2_config: "configs/cp2.yaml"
+results_dir: "results/cp3"
+
+# ----------------------------------------------------------------------------- representation C
+# One NetCDF file per basin (coordinate `date` = issue date t) + one static attribute table.
+# Written by `python -m src.learning.export_nh --config configs/cp3.yaml` (outside git).
+nh_data:
+  data_dir: "data/nh"           # time_series/<basin_id>.nc, attributes/attributes.csv, basins.txt
+  # All dynamic inputs are values of day t (known at the end of day t). No meteo of t+1 / t+2.
+  dynamic_inputs: [prec, 2m_temp_mean, 2m_temp_min, 2m_temp_max, swe, volsw_123, q_obs, q_up_sum]
+  # q_obs    = q_target(t), own gauge [m3/s]
+  # q_up_sum = sum of the basin's upstream gauges listed in configs/basins.yaml, day t [m3/s]
+  target: q_t2                  # = q_target(t + lead_days) [m3/s]; NaN outside the development targets
+  # Static physiographic attributes (LamaH-CE, A_basins_total_upstrm/1_attributes/Catchment_attributes.csv,
+  # real column names). Excluded on purpose: anything computed from discharge or from the
+  # full-period meteo climate (p_mean, arid_*, frac_snow, hi_prec_*, lo_prec_*, ...): those
+  # use the test years.
+  attributes_file: "A_basins_total_upstrm/1_attributes/Catchment_attributes.csv"   # relative to lamah_root
+  static_attributes: [area_calc, elev_mean, slope_mean, strm_dens, forest_fra, glac_fra]
+
+# ----------------------------------------------------------------------------- LSTM folds
+# Same 6 blocks as CP2. Dates below are TARGET dates (t + lead); NH periods are issue dates t.
+#  - before a test block: CP2 purge (training targets end purge_days before the block)
+#  - after a test block: the first training issue date is block_end + gap_after_days, so the
+#    365-day input window never contains a test-block day (gap = seq_length + lead).
+#  - every training issue date needs seq_length days of history inside the record.
+lstm_folds:
+  gap_after_days: 367           # = seq_length + 2 (CP3 brief, Step 3)
+
+# ----------------------------------------------------------------------------- LSTM v1
+# Fixed a priori (CP3 brief, Step 4). No validation period, no early stopping, no tuning.
+lstm:
+  model: cudalstm
+  head: regression
+  output_activation: linear
+  seq_length: 365
+  predict_last_n: 1
+  hidden_size: 64
+  output_dropout: 0.4
+  optimizer: Adam
+  learning_rate: 0.001
+  batch_size: 256
+  epochs: 30
+  loss: NSE
+  clip_gradient_norm: 1
+  device: cpu
+  seeds: [0, 1, 2]              # same seed list as RF (agreed with the user, 2026-11-18)
+  num_workers: 0
+  # Compute budget (M1, 8 GB): <= ~13 min per run, <= ~4 h for all 18 runs, run in sessions.
+  # If the timing probe exceeds it, reduce a priori: hidden_size 32, then epochs 20.
+  budget_minutes_per_run: 13
+  torch_threads: 4              # set from the timing probe
+  runs_dir: "data/nh_runs"      # NH run folders, generated NH configs, raw predictions (outside git)
+
+# ----------------------------------------------------------------------------- matched RF
+# RF (representation A, CP2 hyper-parameters) re-fitted on exactly the LSTM training target
+# days of each fold. Persistence, climatology and the alert thresholds also use those days.
+matched_rf:
+  representation: A_engineered
+  seeds: [0, 1, 2]
+
+# ----------------------------------------------------------------------------- CP3 extras
+evaluation:
+  clip_negative_predictions: true     # LSTM predictions < 0 are counted, then set to 0
+  # Peak bias on days with observed flow above the fold's Q99 threshold:
+  #   100 * (sum(pred) - sum(obs)) / sum(obs)   [%], negative = peaks under-predicted
+  peak_bias_threshold: Q99
+  delta_metrics: [NSE, CSI_Q95, CSI_Q99]   # paired HY-bootstrap of LSTM - RF
+  threshold_def: "95th/99th percentile of daily discharge, training years of the fold"

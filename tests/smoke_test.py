@@ -1,5 +1,6 @@
 """Smoke test: build a small fake LamaH-CE folder and run the full CP1 pipeline on it,
-then the CP2 pipeline (features, folds, baselines, metrics, figures) on its output.
+then the CP2 pipeline (features, folds, baselines, metrics, figures) on its output, then
+the CP3 pipeline (NH export, a tiny LSTM on every fold, matched evaluation).
 
 It checks that your Python environment works before you point the config at the
 real data. The fake files imitate the documented format (semicolon separator,
@@ -58,7 +59,7 @@ def make_fake_lamah(root: Path, seed: int = 0) -> None:
         t = 8 + 10 * np.sin(2 * np.pi * (doy - 110) / 365.25)
         df["2m_temp_mean"], df["2m_temp_min"], df["2m_temp_max"] = t, t - 5, t + 5
         df["swe"] = np.clip(-t, 0, None) * 10
-        df["volsw_123"] = 0.3
+        df["volsw_123"] = np.round(0.3 + 0.05 * np.sin(2 * np.pi * doy / 365.25), 3)   # NH needs std > 0
         df.to_csv(met_dir / f"ID_{bid}.csv", sep=";", index=False)
 
     attr = root / "D_gauges" / "1_attributes"
@@ -94,6 +95,7 @@ def main() -> None:
         assert (tgt.longest_gap_days == 12).all(), tgt
         print("CP1 smoke OK")
         smoke_cp2(tmp, cfg_path)
+        smoke_cp3(tmp)
         print("SMOKE TEST OK")
 
 
@@ -129,6 +131,47 @@ def smoke_cp2(tmp: Path, basins_cfg_path: Path) -> None:
     dropped = [v["n_dropped_nan_dev"] for v in info["samples_per_basin"].values()]
     assert all(d > 0 for d in dropped), dropped                   # fake data has NaN target days
     print("CP2 smoke OK")
+
+
+def smoke_cp3(tmp: Path) -> None:
+    """CP3 on the fake data: export, a tiny LSTM (seq 30, hidden 4, 1 epoch, 2 seeds) on all
+    6 folds, then the evaluation. Checks the chain, not the skill."""
+    cfg3 = yaml.safe_load(open("configs/cp3.yaml", encoding="utf-8"))
+    attr_dir = tmp / "LamaH-CE" / "A_basins_total_upstrm" / "1_attributes"
+    attr_dir.mkdir(parents=True, exist_ok=True)
+    cols = cfg3["nh_data"]["static_attributes"]
+    pd.DataFrame({"ID": list(BASINS), **{c: [1.0 + i + 2 * j for j in range(len(BASINS))] for i, c in enumerate(cols)}}
+                 ).to_csv(attr_dir / "Catchment_attributes.csv", sep=";", index=False)
+    cfg3["cp2_config"] = str(tmp / "cfg_cp2.yaml")
+    cfg3["results_dir"] = str(tmp / "results_cp3")
+    cfg3["nh_data"]["data_dir"] = str(tmp / "nh")
+    cfg3["lstm"].update({"seq_length": 30, "hidden_size": 4, "epochs": 1, "batch_size": 512, "seeds": [0, 1],
+                         "runs_dir": str(tmp / "nh_runs")})
+    cfg3["lstm_folds"]["gap_after_days"] = 32
+    cfg3["matched_rf"]["seeds"] = [0]
+    cfg_path = tmp / "cfg_cp3.yaml"
+    yaml.safe_dump(cfg3, open(cfg_path, "w", encoding="utf-8"), sort_keys=False)
+    for mod, extra in [("src.learning.export_nh", []), ("src.learning.run_lstm", ["--allow-dirty"]),
+                       ("src.learning.run_lstm", ["--status"]), ("src.learning.evaluate_cp3", [])]:
+        r = subprocess.run([sys.executable, "-m", mod, "--config", str(cfg_path), *extra],
+                           capture_output=True, text=True)
+        print(r.stdout[-800:])
+        if r.returncode != 0:
+            print(r.stderr[-6000:])
+            raise SystemExit(f"SMOKE TEST FAILED (CP3: {mod})")
+    res = tmp / "results_cp3"
+    expected = ["results_v1_H7.csv", "table_main.md", "run_info.json", "folds_cp3.csv", "fig_delta.png"]
+    missing = [f for f in expected if not (res / f).exists()]
+    if missing:
+        raise SystemExit(f"SMOKE TEST FAILED, missing CP3 outputs: {missing}")
+    assert len(list((res / "preds").glob("lstm_f*_s*.csv"))) == 6 * 2
+    t = pd.read_csv(res / "results_v1_H7.csv")
+    assert set(t.model) == {"persistence", "climatology", "rf", "lstm", "lstm_minus_rf"}, set(t.model)
+    assert len(t) == 3 * (4 * 10 + 3), len(t)
+    assert t.loc[t.model == "lstm", "n_seeds"].eq(2).all()
+    info = json.load(open(res / "run_info.json", encoding="utf-8"))
+    assert len(info["lstm_runs"]) == 12 and all(v > 0 for v in info["test_days_dropped"].values())
+    print("CP3 smoke OK")
 
 
 if __name__ == "__main__":
