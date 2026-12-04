@@ -1,0 +1,158 @@
+{
+  "ablation": {
+    "git_commit": "a15d05a93095c19954608386b54ff558c9173bbc",
+    "git_dirty": false,
+    "git_dirty_rule": "uncommitted changes under ['src', 'tests', 'configs', 'requirements.txt']",
+    "git_dirty_code_paths": [],
+    "git_other_changed_paths": [],
+    "packages": {
+      "python": "3.10.0",
+      "numpy": "2.2.6",
+      "pandas": "2.3.3",
+      "scikit-learn": "1.7.2",
+      "matplotlib": "3.10.9",
+      "pyyaml": "6.0.3",
+      "platform": "macOS-27.2.1-arm64-arm-64bit"
+    },
+    "config_ablation": {
+      "cp3_results": "results/cp3/results_v1_H7.csv",
+      "cp3_preds_dir": "results/cp3/preds",
+      "seeds": [
+        0,
+        1,
+        2
+      ],
+      "feature_groups": {
+        "own_q": [
+          "q_target_lag0",
+          "q_target_lag1",
+          "q_target_lag2",
+          "q_target_lag3",
+          "q_target_lag4",
+          "q_target_lag5",
+          "q_target_lag6",
+          "dq_target_1"
+        ],
+        "upstream": {
+          "533": [
+            "q_up_530_lag0",
+            "q_up_530_lag1",
+            "q_up_530_lag2",
+            "q_up_532_lag0",
+            "q_up_532_lag1",
+            "q_up_532_lag2"
+          ],
+          "332": [
+            "q_up_328_lag0",
+            "q_up_328_lag1",
+            "q_up_328_lag2",
+            "q_up_331_lag0",
+            "q_up_331_lag1",
+            "q_up_331_lag2"
+          ],
+          "195": [
+            "q_up_193_lag0",
+            "q_up_193_lag1",
+            "q_up_193_lag2",
+            "q_up_194_lag0",
+            "q_up_194_lag1",
+            "q_up_194_lag2"
+          ]
+        },
+        "forcing": [
+          "prec_lag0",
+          "prec_lag1",
+          "prec_lag2",
+          "prec_sum3",
+          "prec_sum7",
+          "prec_sum30",
+          "2m_temp_mean_lag0",
+          "2m_temp_mean_mean7",
+          "2m_temp_min_lag0",
+          "2m_temp_max_lag0"
+        ],
+        "states": [
+          "swe_lag0",
+          "dswe_1",
+          "dswe_3",
+          "volsw_123_lag0"
+        ],
+        "calendar": [
+          "doy_sin",
+          "doy_cos"
+        ]
+      },
+      "variants": {
+        "full": {
+          "drop": []
+        },
+        "no_meteo": {
+          "drop": [
+            "forcing",
+            "states"
+          ]
+        },
+        "no_forcing": {
+          "drop": [
+            "forcing"
+          ]
+        },
+        "no_states": {
+          "drop": [
+            "states"
+          ]
+        },
+        "no_upstream": {
+          "drop": [
+            "upstream"
+          ]
+        },
+        "no_own_q": {
+          "drop": [
+            "own_q"
+          ]
+        },
+        "perfect_meteo": {
+          "drop": [],
+          "add_future": {
+            "prec": [
+              1,
+              2
+            ],
+            "2m_temp_mean": [
+              1,
+              2
+            ]
+          },
+          "columns_added": [
+            "prec_lead1",
+            "prec_lead2",
+            "2m_temp_mean_lead1",
+            "2m_temp_mean_lead2"
+          ],
+          "upper_bound": true
+        }
+      },
+      "delta_metrics": [
+        "NSE",
+        "CSI_Q95",
+        "CSI_Q99",
+        "peak_bias_Q99",
+        "abs_peak_bias_Q99"
+      ]
+    },
+    "cp3_check_numbers": 180,
+    "rf_seconds_per_basin": {
+      "533": 222.8,
+      "332": 245.3,
+      "195": 230.0
+    },
+    "test_days_evaluated": {
+      "533": 10499,
+      "332": 10499,
+      "195": 10499
+    },
+    "rf_seconds": 698.1,
+    "runtime_s": 701.5
+  }
+}

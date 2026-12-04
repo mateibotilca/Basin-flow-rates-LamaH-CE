@@ -1,0 +1,22 @@
+basin_id,variant,n_features,dropped,added
+533,full,30,,
+533,no_meteo,16,prec_lag0 prec_lag1 prec_lag2 prec_sum3 prec_sum7 prec_sum30 2m_temp_mean_lag0 2m_temp_mean_mean7 2m_temp_min_lag0 2m_temp_max_lag0 swe_lag0 dswe_1 dswe_3 volsw_123_lag0,
+533,no_forcing,20,prec_lag0 prec_lag1 prec_lag2 prec_sum3 prec_sum7 prec_sum30 2m_temp_mean_lag0 2m_temp_mean_mean7 2m_temp_min_lag0 2m_temp_max_lag0,
+533,no_states,26,swe_lag0 dswe_1 dswe_3 volsw_123_lag0,
+533,no_upstream,24,q_up_530_lag0 q_up_530_lag1 q_up_530_lag2 q_up_532_lag0 q_up_532_lag1 q_up_532_lag2,
+533,no_own_q,22,q_target_lag0 q_target_lag1 q_target_lag2 q_target_lag3 q_target_lag4 q_target_lag5 q_target_lag6 dq_target_1,
+533,perfect_meteo,34,,prec_lead1 prec_lead2 2m_temp_mean_lead1 2m_temp_mean_lead2
+332,full,30,,
+332,no_meteo,16,prec_lag0 prec_lag1 prec_lag2 prec_sum3 prec_sum7 prec_sum30 2m_temp_mean_lag0 2m_temp_mean_mean7 2m_temp_min_lag0 2m_temp_max_lag0 swe_lag0 dswe_1 dswe_3 volsw_123_lag0,
+332,no_forcing,20,prec_lag0 prec_lag1 prec_lag2 prec_sum3 prec_sum7 prec_sum30 2m_temp_mean_lag0 2m_temp_mean_mean7 2m_temp_min_lag0 2m_temp_max_lag0,
+332,no_states,26,swe_lag0 dswe_1 dswe_3 volsw_123_lag0,
+332,no_upstream,24,q_up_328_lag0 q_up_328_lag1 q_up_328_lag2 q_up_331_lag0 q_up_331_lag1 q_up_331_lag2,
+332,no_own_q,22,q_target_lag0 q_target_lag1 q_target_lag2 q_target_lag3 q_target_lag4 q_target_lag5 q_target_lag6 dq_target_1,
+332,perfect_meteo,34,,prec_lead1 prec_lead2 2m_temp_mean_lead1 2m_temp_mean_lead2
+195,full,30,,
+195,no_meteo,16,prec_lag0 prec_lag1 prec_lag2 prec_sum3 prec_sum7 prec_sum30 2m_temp_mean_lag0 2m_temp_mean_mean7 2m_temp_min_lag0 2m_temp_max_lag0 swe_lag0 dswe_1 dswe_3 volsw_123_lag0,
+195,no_forcing,20,prec_lag0 prec_lag1 prec_lag2 prec_sum3 prec_sum7 prec_sum30 2m_temp_mean_lag0 2m_temp_mean_mean7 2m_temp_min_lag0 2m_temp_max_lag0,
+195,no_states,26,swe_lag0 dswe_1 dswe_3 volsw_123_lag0,
+195,no_upstream,24,q_up_193_lag0 q_up_193_lag1 q_up_193_lag2 q_up_194_lag0 q_up_194_lag1 q_up_194_lag2,
+195,no_own_q,22,q_target_lag0 q_target_lag1 q_target_lag2 q_target_lag3 q_target_lag4 q_target_lag5 q_target_lag6 dq_target_1,
+195,perfect_meteo,34,,prec_lead1 prec_lead2 2m_temp_mean_lead1 2m_temp_mean_lead2
