@@ -1,0 +1,193 @@
+basin_id,basin_name,regime,split,model,variant,metric,value,ci90_low,ci90_high,seed_min,seed_max,n_seeds,n_days,n_events,threshold_def
+533,Isel at Bruehl,alpine (nival-glacial),holdout,persistence,full,NSE,0.7694846868394251,0.7055266563925369,0.82389247925537,,,0,2557,,
+533,Isel at Bruehl,alpine (nival-glacial),holdout,persistence,full,KGE,0.8847434050808474,0.852766705340406,0.911983953028116,,,0,2557,,
+533,Isel at Bruehl,alpine (nival-glacial),holdout,persistence,full,RMSE,9.856917230821644,8.547752330322854,11.189716027069858,,,0,2557,,
+533,Isel at Bruehl,alpine (nival-glacial),holdout,persistence,full,POD_Q95,0.40707964601769914,0.27655906089508436,0.4921875,,,0,2557,113.0,"95th/99th percentile of daily discharge, training years HY1982-2010"
+533,Isel at Bruehl,alpine (nival-glacial),holdout,persistence,full,FAR_Q95,0.5929203539823009,0.5078125,0.7234409391049156,,,0,2557,113.0,"95th/99th percentile of daily discharge, training years HY1982-2010"
+533,Isel at Bruehl,alpine (nival-glacial),holdout,persistence,full,CSI_Q95,0.25555555555555554,0.16046913580246913,0.32642487046632124,,,0,2557,113.0,"95th/99th percentile of daily discharge, training years HY1982-2010"
+533,Isel at Bruehl,alpine (nival-glacial),holdout,persistence,full,POD_Q99,0.21428571428571427,0.045454545454545456,0.3939792663476874,,,0,2557,28.0,"95th/99th percentile of daily discharge, training years HY1982-2010"
+533,Isel at Bruehl,alpine (nival-glacial),holdout,persistence,full,FAR_Q99,0.7857142857142857,0.6060207336523126,0.9545454545454546,,,0,2557,28.0,"95th/99th percentile of daily discharge, training years HY1982-2010"
+533,Isel at Bruehl,alpine (nival-glacial),holdout,persistence,full,CSI_Q99,0.12,0.023255813953488372,0.24531394989174138,,,0,2557,28.0,"95th/99th percentile of daily discharge, training years HY1982-2010"
+533,Isel at Bruehl,alpine (nival-glacial),holdout,persistence,full,peak_bias_Q99,-28.41596916027408,-38.02483554975621,-19.045157891221844,,,0,2557,28.0,"95th/99th percentile of daily discharge, training years HY1982-2010"
+533,Isel at Bruehl,alpine (nival-glacial),holdout,climatology,full,NSE,0.7677776785000638,0.7195561577073499,0.8123361637221466,,,0,2557,,
+533,Isel at Bruehl,alpine (nival-glacial),holdout,climatology,full,KGE,0.8270810044484644,0.787255951181475,0.8662294844263899,,,0,2557,,
+533,Isel at Bruehl,alpine (nival-glacial),holdout,climatology,full,RMSE,9.893346058207785,8.711577902861425,11.024069348684796,,,0,2557,,
+533,Isel at Bruehl,alpine (nival-glacial),holdout,climatology,full,POD_Q95,0.0,0.0,0.0,,,0,2557,113.0,"95th/99th percentile of daily discharge, training years HY1982-2010"
+533,Isel at Bruehl,alpine (nival-glacial),holdout,climatology,full,FAR_Q95,,,,,,0,2557,113.0,"95th/99th percentile of daily discharge, training years HY1982-2010"
+533,Isel at Bruehl,alpine (nival-glacial),holdout,climatology,full,CSI_Q95,0.0,0.0,0.0,,,0,2557,113.0,"95th/99th percentile of daily discharge, training years HY1982-2010"
+533,Isel at Bruehl,alpine (nival-glacial),holdout,climatology,full,POD_Q99,0.0,0.0,0.0,,,0,2557,28.0,"95th/99th percentile of daily discharge, training years HY1982-2010"
+533,Isel at Bruehl,alpine (nival-glacial),holdout,climatology,full,FAR_Q99,,,,,,0,2557,28.0,"95th/99th percentile of daily discharge, training years HY1982-2010"
+533,Isel at Bruehl,alpine (nival-glacial),holdout,climatology,full,CSI_Q99,0.0,0.0,0.0,,,0,2557,28.0,"95th/99th percentile of daily discharge, training years HY1982-2010"
+533,Isel at Bruehl,alpine (nival-glacial),holdout,climatology,full,peak_bias_Q99,-50.08847398236812,-54.48190780316767,-45.4083228212344,,,0,2557,28.0,"95th/99th percentile of daily discharge, training years HY1982-2010"
+533,Isel at Bruehl,alpine (nival-glacial),holdout,rf,full,NSE,0.8783680708622009,0.8379044777960266,0.9101356246359834,0.8782512295813044,0.8784667450716366,3,2557,,
+533,Isel at Bruehl,alpine (nival-glacial),holdout,rf,full,KGE,0.9081812233192986,0.8813000847197306,0.933105961488288,0.9075424339171438,0.9086072169052789,3,2557,,
+533,Isel at Bruehl,alpine (nival-glacial),holdout,rf,full,RMSE,7.160032403440083,6.101489121055469,8.270051199349952,7.157127995043587,7.163471068540569,3,2557,,
+533,Isel at Bruehl,alpine (nival-glacial),holdout,rf,full,POD_Q95,0.35103244837758113,0.24444444444444444,0.4274193548387097,0.34513274336283184,0.36283185840707965,3,2557,113.0,"95th/99th percentile of daily discharge, training years HY1982-2010"
+533,Isel at Bruehl,alpine (nival-glacial),holdout,rf,full,FAR_Q95,0.28312954102427784,0.1780669710806697,0.4230769230769231,0.2777777777777778,0.2909090909090909,3,2557,113.0,"95th/99th percentile of daily discharge, training years HY1982-2010"
+533,Isel at Bruehl,alpine (nival-glacial),holdout,rf,full,CSI_Q95,0.30828084625323,0.20952380952380953,0.3782051282051282,0.3023255813953488,0.3178294573643411,3,2557,113.0,"95th/99th percentile of daily discharge, training years HY1982-2010"
+533,Isel at Bruehl,alpine (nival-glacial),holdout,rf,full,POD_Q99,0.2976190476190476,0.0,0.5454545454545454,0.2857142857142857,0.32142857142857145,3,2557,28.0,"95th/99th percentile of daily discharge, training years HY1982-2010"
+533,Isel at Bruehl,alpine (nival-glacial),holdout,rf,full,FAR_Q99,0.2601398601398601,0.09090909090909091,0.6116071428571428,0.2,0.3076923076923077,3,2557,28.0,"95th/99th percentile of daily discharge, training years HY1982-2010"
+533,Isel at Bruehl,alpine (nival-glacial),holdout,rf,full,CSI_Q99,0.26866039426523297,0.0,0.47732213438735155,0.25806451612903225,0.28125,3,2557,28.0,"95th/99th percentile of daily discharge, training years HY1982-2010"
+533,Isel at Bruehl,alpine (nival-glacial),holdout,rf,full,peak_bias_Q99,-30.421189288943452,-36.906361352399784,-22.893653200333258,-30.519590881001573,-30.237645201362504,3,2557,28.0,"95th/99th percentile of daily discharge, training years HY1982-2010"
+533,Isel at Bruehl,alpine (nival-glacial),holdout,lstm,full,NSE,0.8767589573157308,0.8374543530812845,0.9103395110262784,0.8751857692575578,0.8776614370348271,3,2557,,
+533,Isel at Bruehl,alpine (nival-glacial),holdout,lstm,full,KGE,0.9145730078703762,0.8872537746242366,0.9385397007100533,0.9090633774927006,0.9225481650235265,3,2557,,
+533,Isel at Bruehl,alpine (nival-glacial),holdout,lstm,full,RMSE,7.207164918634306,6.110094138812818,8.355173644905923,7.180801253461964,7.253093425033988,3,2557,,
+533,Isel at Bruehl,alpine (nival-glacial),holdout,lstm,full,POD_Q95,0.4277286135693215,0.2934384941675504,0.5248405530894432,0.3805309734513274,0.46017699115044247,3,2557,113.0,"95th/99th percentile of daily discharge, training years HY1982-2010"
+533,Isel at Bruehl,alpine (nival-glacial),holdout,lstm,full,FAR_Q95,0.31563786008230454,0.21052631578947367,0.4871955128205127,0.2833333333333333,0.35802469135802467,3,2557,113.0,"95th/99th percentile of daily discharge, training years HY1982-2010"
+533,Isel at Bruehl,alpine (nival-glacial),holdout,lstm,full,CSI_Q95,0.35577892807939754,0.23760698103708675,0.4444444444444444,0.33076923076923076,0.37037037037037035,3,2557,113.0,"95th/99th percentile of daily discharge, training years HY1982-2010"
+533,Isel at Bruehl,alpine (nival-glacial),holdout,lstm,full,POD_Q99,0.2738095238095238,0.041666666666666664,0.4857142857142857,0.25,0.2857142857142857,3,2557,28.0,"95th/99th percentile of daily discharge, training years HY1982-2010"
+533,Isel at Bruehl,alpine (nival-glacial),holdout,lstm,full,FAR_Q99,0.21944444444444444,0.0,0.46153846153846156,0.125,0.3333333333333333,3,2557,28.0,"95th/99th percentile of daily discharge, training years HY1982-2010"
+533,Isel at Bruehl,alpine (nival-glacial),holdout,lstm,full,CSI_Q99,0.25268199233716476,0.04,0.43243243243243246,0.2413793103448276,0.26666666666666666,3,2557,28.0,"95th/99th percentile of daily discharge, training years HY1982-2010"
+533,Isel at Bruehl,alpine (nival-glacial),holdout,lstm,full,peak_bias_Q99,-29.159471083638405,-36.3534336863468,-21.8103849656886,-30.12721086874407,-27.9973835655609,3,2557,28.0,"95th/99th percentile of daily discharge, training years HY1982-2010"
+332,Traisen at Windpassing,hill (pluvio-nival),holdout,persistence,full,NSE,-0.03780335728008244,-0.22428433216536248,0.2656373292882929,,,0,2557,,
+332,Traisen at Windpassing,hill (pluvio-nival),holdout,persistence,full,KGE,0.48108352881388183,0.3876867283273654,0.6328796791237163,,,0,2557,,
+332,Traisen at Windpassing,hill (pluvio-nival),holdout,persistence,full,RMSE,14.10072397312595,8.797108309774972,19.958698055037534,,,0,2557,,
+332,Traisen at Windpassing,hill (pluvio-nival),holdout,persistence,full,POD_Q95,0.38,0.24614123581336697,0.4687740384615384,,,0,2557,100.0,"95th/99th percentile of daily discharge, training years HY1982-2010"
+332,Traisen at Windpassing,hill (pluvio-nival),holdout,persistence,full,FAR_Q95,0.62,0.5312259615384616,0.753858764186633,,,0,2557,100.0,"95th/99th percentile of daily discharge, training years HY1982-2010"
+332,Traisen at Windpassing,hill (pluvio-nival),holdout,persistence,full,CSI_Q95,0.2345679012345679,0.14034267912772586,0.3061429596964414,,,0,2557,100.0,"95th/99th percentile of daily discharge, training years HY1982-2010"
+332,Traisen at Windpassing,hill (pluvio-nival),holdout,persistence,full,POD_Q99,0.2,0.0,0.3076923076923077,,,0,2557,30.0,"95th/99th percentile of daily discharge, training years HY1982-2010"
+332,Traisen at Windpassing,hill (pluvio-nival),holdout,persistence,full,FAR_Q99,0.8,0.6923076923076923,1.0,,,0,2557,30.0,"95th/99th percentile of daily discharge, training years HY1982-2010"
+332,Traisen at Windpassing,hill (pluvio-nival),holdout,persistence,full,CSI_Q99,0.1111111111111111,0.0,0.18181818181818182,,,0,2557,30.0,"95th/99th percentile of daily discharge, training years HY1982-2010"
+332,Traisen at Windpassing,hill (pluvio-nival),holdout,persistence,full,peak_bias_Q99,-50.95773437012044,-79.29708656004986,-37.58032070751658,,,0,2557,30.0,"95th/99th percentile of daily discharge, training years HY1982-2010"
+332,Traisen at Windpassing,hill (pluvio-nival),holdout,climatology,full,NSE,-0.006521976362830362,-0.06517317486918864,0.03127543230008245,,,0,2557,,
+332,Traisen at Windpassing,hill (pluvio-nival),holdout,climatology,full,KGE,-0.1534523164782462,-0.24406853682821236,-0.033435497290264085,,,0,2557,,
+332,Traisen at Windpassing,hill (pluvio-nival),holdout,climatology,full,RMSE,13.886586585135833,9.56473346342919,18.153243469142836,,,0,2557,,
+332,Traisen at Windpassing,hill (pluvio-nival),holdout,climatology,full,POD_Q95,0.0,0.0,0.0,,,0,2557,100.0,"95th/99th percentile of daily discharge, training years HY1982-2010"
+332,Traisen at Windpassing,hill (pluvio-nival),holdout,climatology,full,FAR_Q95,,,,,,0,2557,100.0,"95th/99th percentile of daily discharge, training years HY1982-2010"
+332,Traisen at Windpassing,hill (pluvio-nival),holdout,climatology,full,CSI_Q95,0.0,0.0,0.0,,,0,2557,100.0,"95th/99th percentile of daily discharge, training years HY1982-2010"
+332,Traisen at Windpassing,hill (pluvio-nival),holdout,climatology,full,POD_Q99,0.0,0.0,0.0,,,0,2557,30.0,"95th/99th percentile of daily discharge, training years HY1982-2010"
+332,Traisen at Windpassing,hill (pluvio-nival),holdout,climatology,full,FAR_Q99,,,,,,0,2557,30.0,"95th/99th percentile of daily discharge, training years HY1982-2010"
+332,Traisen at Windpassing,hill (pluvio-nival),holdout,climatology,full,CSI_Q99,0.0,0.0,0.0,,,0,2557,30.0,"95th/99th percentile of daily discharge, training years HY1982-2010"
+332,Traisen at Windpassing,hill (pluvio-nival),holdout,climatology,full,peak_bias_Q99,-85.69220381263986,-89.17160542157143,-82.08934678526415,,,0,2557,30.0,"95th/99th percentile of daily discharge, training years HY1982-2010"
+332,Traisen at Windpassing,hill (pluvio-nival),holdout,rf,full,NSE,0.2796569346222894,0.18727416285899065,0.42250610238599223,0.2795376489567376,0.279889330472175,3,2557,,
+332,Traisen at Windpassing,hill (pluvio-nival),holdout,rf,full,KGE,0.3557657065345996,0.21930488864893066,0.5366370365307127,0.3551981755966306,0.3564082332363251,3,2557,,
+332,Traisen at Windpassing,hill (pluvio-nival),holdout,rf,full,RMSE,11.747719343419186,7.527230060260227,16.24207909111309,11.745824252406903,11.748692065113422,3,2557,,
+332,Traisen at Windpassing,hill (pluvio-nival),holdout,rf,full,POD_Q95,0.3833333333333333,0.24242424242424243,0.4626865671641791,0.38,0.39,3,2557,100.0,"95th/99th percentile of daily discharge, training years HY1982-2010"
+332,Traisen at Windpassing,hill (pluvio-nival),holdout,rf,full,FAR_Q95,0.5245520054903157,0.4074074074074074,0.7037037037037037,0.5125,0.5421686746987951,3,2557,100.0,"95th/99th percentile of daily discharge, training years HY1982-2010"
+332,Traisen at Windpassing,hill (pluvio-nival),holdout,rf,full,CSI_Q95,0.2693894187657944,0.15384615384615385,0.3475609756097561,0.2620689655172414,0.2765957446808511,3,2557,100.0,"95th/99th percentile of daily discharge, training years HY1982-2010"
+332,Traisen at Windpassing,hill (pluvio-nival),holdout,rf,full,POD_Q99,0.03333333333333333,0.0,0.1,0.03333333333333333,0.03333333333333333,3,2557,30.0,"95th/99th percentile of daily discharge, training years HY1982-2010"
+332,Traisen at Windpassing,hill (pluvio-nival),holdout,rf,full,FAR_Q99,0.16666666666666666,0.0,1.0,0.0,0.5,3,2557,30.0,"95th/99th percentile of daily discharge, training years HY1982-2010"
+332,Traisen at Windpassing,hill (pluvio-nival),holdout,rf,full,CSI_Q99,0.03297491039426523,0.0,0.1,0.03225806451612903,0.03333333333333333,3,2557,30.0,"95th/99th percentile of daily discharge, training years HY1982-2010"
+332,Traisen at Windpassing,hill (pluvio-nival),holdout,rf,full,peak_bias_Q99,-72.97258744461605,-77.88624174009897,-68.37489775059072,-73.03684211497598,-72.89214534682687,3,2557,30.0,"95th/99th percentile of daily discharge, training years HY1982-2010"
+332,Traisen at Windpassing,hill (pluvio-nival),holdout,lstm,full,NSE,0.27129072181779296,0.171651360440114,0.4286014102498278,0.25143590553604656,0.29212702436032445,3,2557,,
+332,Traisen at Windpassing,hill (pluvio-nival),holdout,lstm,full,KGE,0.3330668016771278,0.18850562574377494,0.5188769941729635,0.32942837201281494,0.33711185697714274,3,2557,,
+332,Traisen at Windpassing,hill (pluvio-nival),holdout,lstm,full,RMSE,11.814972838648949,7.503234975241204,16.323509035666333,11.645591228259407,11.975630054710086,3,2557,,
+332,Traisen at Windpassing,hill (pluvio-nival),holdout,lstm,full,POD_Q95,0.35666666666666663,0.2077922077922078,0.44366197183098594,0.34,0.37,3,2557,100.0,"95th/99th percentile of daily discharge, training years HY1982-2010"
+332,Traisen at Windpassing,hill (pluvio-nival),holdout,lstm,full,FAR_Q95,0.47242470583237756,0.29849437025399317,0.6938775510204082,0.3898305084745763,0.5142857142857142,3,2557,100.0,"95th/99th percentile of daily discharge, training years HY1982-2010"
+332,Traisen at Windpassing,hill (pluvio-nival),holdout,lstm,full,CSI_Q95,0.26962332572966013,0.14285714285714285,0.3615536437246963,0.25,0.2926829268292683,3,2557,100.0,"95th/99th percentile of daily discharge, training years HY1982-2010"
+332,Traisen at Windpassing,hill (pluvio-nival),holdout,lstm,full,POD_Q99,0.0,0.0,0.0,0.0,0.0,3,2557,30.0,"95th/99th percentile of daily discharge, training years HY1982-2010"
+332,Traisen at Windpassing,hill (pluvio-nival),holdout,lstm,full,FAR_Q99,1.0,1.0,1.0,1.0,1.0,3,2557,30.0,"95th/99th percentile of daily discharge, training years HY1982-2010"
+332,Traisen at Windpassing,hill (pluvio-nival),holdout,lstm,full,CSI_Q99,0.0,0.0,0.0,0.0,0.0,3,2557,30.0,"95th/99th percentile of daily discharge, training years HY1982-2010"
+332,Traisen at Windpassing,hill (pluvio-nival),holdout,lstm,full,peak_bias_Q99,-73.92215270153717,-80.4981116981751,-67.98991539632753,-74.54952456468669,-73.53859591522091,3,2557,30.0,"95th/99th percentile of daily discharge, training years HY1982-2010"
+195,Aschach at Kropfmuehle,lowland (pluvial),holdout,persistence,full,NSE,-0.23629484774421483,-0.4704430926062777,-0.058903120680196715,,,0,2557,,
+195,Aschach at Kropfmuehle,lowland (pluvial),holdout,persistence,full,KGE,0.38183461449757505,0.2648095822918987,0.4704953522850917,,,0,2557,,
+195,Aschach at Kropfmuehle,lowland (pluvial),holdout,persistence,full,RMSE,7.033142121727618,5.714191795827232,8.106381699583222,,,0,2557,,
+195,Aschach at Kropfmuehle,lowland (pluvial),holdout,persistence,full,POD_Q95,0.3225806451612903,0.18518518518518517,0.4200280373831775,,,0,2557,93.0,"95th/99th percentile of daily discharge, training years HY1982-2010"
+195,Aschach at Kropfmuehle,lowland (pluvial),holdout,persistence,full,FAR_Q95,0.6774193548387096,0.5799719626168224,0.8148148148148148,,,0,2557,93.0,"95th/99th percentile of daily discharge, training years HY1982-2010"
+195,Aschach at Kropfmuehle,lowland (pluvial),holdout,persistence,full,CSI_Q95,0.19230769230769232,0.10204081632653061,0.26584525503707584,,,0,2557,93.0,"95th/99th percentile of daily discharge, training years HY1982-2010"
+195,Aschach at Kropfmuehle,lowland (pluvial),holdout,persistence,full,POD_Q99,0.08,0.0,0.13636363636363635,,,0,2557,25.0,"95th/99th percentile of daily discharge, training years HY1982-2010"
+195,Aschach at Kropfmuehle,lowland (pluvial),holdout,persistence,full,FAR_Q99,0.92,0.8636363636363636,1.0,,,0,2557,25.0,"95th/99th percentile of daily discharge, training years HY1982-2010"
+195,Aschach at Kropfmuehle,lowland (pluvial),holdout,persistence,full,CSI_Q99,0.041666666666666664,0.0,0.07317073170731707,,,0,2557,25.0,"95th/99th percentile of daily discharge, training years HY1982-2010"
+195,Aschach at Kropfmuehle,lowland (pluvial),holdout,persistence,full,peak_bias_Q99,-77.89663112243757,-87.89158300723469,-70.67813060028304,,,0,2557,25.0,"95th/99th percentile of daily discharge, training years HY1982-2010"
+195,Aschach at Kropfmuehle,lowland (pluvial),holdout,climatology,full,NSE,-0.007101986555962725,-0.10841433625501296,0.03585474232513186,,,0,2557,,
+195,Aschach at Kropfmuehle,lowland (pluvial),holdout,climatology,full,KGE,-0.111953147674835,-0.19683986073445878,-0.07619545369994435,,,0,2557,,
+195,Aschach at Kropfmuehle,lowland (pluvial),holdout,climatology,full,RMSE,6.347827115434243,5.4243521821797405,7.237481338206433,,,0,2557,,
+195,Aschach at Kropfmuehle,lowland (pluvial),holdout,climatology,full,POD_Q95,0.0,0.0,0.0,,,0,2557,93.0,"95th/99th percentile of daily discharge, training years HY1982-2010"
+195,Aschach at Kropfmuehle,lowland (pluvial),holdout,climatology,full,FAR_Q95,,,,,,0,2557,93.0,"95th/99th percentile of daily discharge, training years HY1982-2010"
+195,Aschach at Kropfmuehle,lowland (pluvial),holdout,climatology,full,CSI_Q95,0.0,0.0,0.0,,,0,2557,93.0,"95th/99th percentile of daily discharge, training years HY1982-2010"
+195,Aschach at Kropfmuehle,lowland (pluvial),holdout,climatology,full,POD_Q99,0.0,0.0,0.0,,,0,2557,25.0,"95th/99th percentile of daily discharge, training years HY1982-2010"
+195,Aschach at Kropfmuehle,lowland (pluvial),holdout,climatology,full,FAR_Q99,,,,,,0,2557,25.0,"95th/99th percentile of daily discharge, training years HY1982-2010"
+195,Aschach at Kropfmuehle,lowland (pluvial),holdout,climatology,full,CSI_Q99,0.0,0.0,0.0,,,0,2557,25.0,"95th/99th percentile of daily discharge, training years HY1982-2010"
+195,Aschach at Kropfmuehle,lowland (pluvial),holdout,climatology,full,peak_bias_Q99,-90.22925524398487,-91.46822991729357,-89.32537265378573,,,0,2557,25.0,"95th/99th percentile of daily discharge, training years HY1982-2010"
+195,Aschach at Kropfmuehle,lowland (pluvial),holdout,rf,full,NSE,0.22570821876572356,0.14933798158383416,0.2788756883862202,0.22442078230449702,0.22744332364755493,3,2557,,
+195,Aschach at Kropfmuehle,lowland (pluvial),holdout,rf,full,KGE,0.2761102143015017,0.2101685468086677,0.32484120831149854,0.27413884450915305,0.2784824780535027,3,2557,,
+195,Aschach at Kropfmuehle,lowland (pluvial),holdout,rf,full,RMSE,5.565965903058758,4.6210699643170186,6.351345821624431,5.559727920825042,5.570593209837159,3,2557,,
+195,Aschach at Kropfmuehle,lowland (pluvial),holdout,rf,full,POD_Q95,0.24731182795698925,0.10523255813953489,0.3508771929824561,0.22580645161290322,0.25806451612903225,3,2557,93.0,"95th/99th percentile of daily discharge, training years HY1982-2010"
+195,Aschach at Kropfmuehle,lowland (pluvial),holdout,rf,full,FAR_Q95,0.6273262178434592,0.5494505494505495,0.7948717948717948,0.6190476190476191,0.6379310344827587,3,2557,93.0,"95th/99th percentile of daily discharge, training years HY1982-2010"
+195,Aschach at Kropfmuehle,lowland (pluvial),holdout,rf,full,CSI_Q95,0.17460259039206405,0.07547169811320754,0.24277456647398843,0.16153846153846155,0.18181818181818182,3,2557,93.0,"95th/99th percentile of daily discharge, training years HY1982-2010"
+195,Aschach at Kropfmuehle,lowland (pluvial),holdout,rf,full,POD_Q99,0.0,0.0,0.0,0.0,0.0,3,2557,25.0,"95th/99th percentile of daily discharge, training years HY1982-2010"
+195,Aschach at Kropfmuehle,lowland (pluvial),holdout,rf,full,FAR_Q99,,,,,,3,2557,25.0,"95th/99th percentile of daily discharge, training years HY1982-2010"
+195,Aschach at Kropfmuehle,lowland (pluvial),holdout,rf,full,CSI_Q99,0.0,0.0,0.0,0.0,0.0,3,2557,25.0,"95th/99th percentile of daily discharge, training years HY1982-2010"
+195,Aschach at Kropfmuehle,lowland (pluvial),holdout,rf,full,peak_bias_Q99,-83.76368990272238,-87.38477719635547,-80.83733068970221,-83.84317156512402,-83.633600067508,3,2557,25.0,"95th/99th percentile of daily discharge, training years HY1982-2010"
+195,Aschach at Kropfmuehle,lowland (pluvial),holdout,lstm,full,NSE,0.21378072987483765,0.1343972846837548,0.2734300774942098,0.20760078890051004,0.21863940034195029,3,2557,,
+195,Aschach at Kropfmuehle,lowland (pluvial),holdout,lstm,full,KGE,0.23781444819068906,0.14106895164302735,0.30643596815341245,0.20328723339560495,0.27670642120005895,3,2557,,
+195,Aschach at Kropfmuehle,lowland (pluvial),holdout,lstm,full,RMSE,5.608650110213617,4.635641094876219,6.421634498876574,5.591317032387309,5.630673966350185,3,2557,,
+195,Aschach at Kropfmuehle,lowland (pluvial),holdout,lstm,full,POD_Q95,0.23297491039426524,0.11290322580645161,0.33859569206741713,0.22580645161290322,0.24731182795698925,3,2557,93.0,"95th/99th percentile of daily discharge, training years HY1982-2010"
+195,Aschach at Kropfmuehle,lowland (pluvial),holdout,lstm,full,FAR_Q95,0.5377722323049002,0.32075471698113206,0.7358490566037735,0.4473684210526316,0.603448275862069,3,2557,93.0,"95th/99th percentile of daily discharge, training years HY1982-2010"
+195,Aschach at Kropfmuehle,lowland (pluvial),holdout,lstm,full,CSI_Q95,0.18186553030303032,0.08735753482482062,0.2750083892617449,0.175,0.19090909090909092,3,2557,93.0,"95th/99th percentile of daily discharge, training years HY1982-2010"
+195,Aschach at Kropfmuehle,lowland (pluvial),holdout,lstm,full,POD_Q99,0.0,0.0,0.0,0.0,0.0,3,2557,25.0,"95th/99th percentile of daily discharge, training years HY1982-2010"
+195,Aschach at Kropfmuehle,lowland (pluvial),holdout,lstm,full,FAR_Q99,1.0,1.0,1.0,1.0,1.0,3,2557,25.0,"95th/99th percentile of daily discharge, training years HY1982-2010"
+195,Aschach at Kropfmuehle,lowland (pluvial),holdout,lstm,full,CSI_Q99,0.0,0.0,0.0,0.0,0.0,3,2557,25.0,"95th/99th percentile of daily discharge, training years HY1982-2010"
+195,Aschach at Kropfmuehle,lowland (pluvial),holdout,lstm,full,peak_bias_Q99,-85.06029983829983,-90.39417977637214,-81.01625410638704,-86.01370275486403,-83.9525876794909,3,2557,25.0,"95th/99th percentile of daily discharge, training years HY1982-2010"
+533,Isel at Bruehl,alpine (nival-glacial),holdout,lstm_minus_rf,full,NSE,-0.0016091135464700868,-0.004901432671414329,0.001888871141917825,,,3,2557,,
+533,Isel at Bruehl,alpine (nival-glacial),holdout,lstm_minus_rf,full,CSI_Q95,0.04749808182616755,0.015445939130304695,0.07665049271949723,,,3,2557,113.0,"95th/99th percentile of daily discharge, training years HY1982-2010"
+533,Isel at Bruehl,alpine (nival-glacial),holdout,lstm_minus_rf,full,CSI_Q99,-0.01597840192806821,-0.05677655677655685,0.02685694373328782,,,3,2557,28.0,"95th/99th percentile of daily discharge, training years HY1982-2010"
+533,Isel at Bruehl,alpine (nival-glacial),holdout,lstm_minus_rf,full,peak_bias_Q99,1.2617182053050477,-1.1487339802307888,4.128980930557209,,,3,2557,28.0,"95th/99th percentile of daily discharge, training years HY1982-2010"
+533,Isel at Bruehl,alpine (nival-glacial),holdout,rf_minus_persistence,full,NSE,0.10888338402277586,0.08530524251784743,0.1361111057608009,,,3,2557,,
+533,Isel at Bruehl,alpine (nival-glacial),holdout,rf_minus_persistence,full,CSI_Q95,0.052725290697674454,0.015510746392602515,0.08249724266028852,,,3,2557,113.0,"95th/99th percentile of daily discharge, training years HY1982-2010"
+533,Isel at Bruehl,alpine (nival-glacial),holdout,rf_minus_persistence,full,CSI_Q99,0.14866039426523298,-0.006467320772078769,0.25574504986269686,,,3,2557,28.0,"95th/99th percentile of daily discharge, training years HY1982-2010"
+533,Isel at Bruehl,alpine (nival-glacial),holdout,rf_minus_persistence,full,peak_bias_Q99,-2.0052201286693716,-5.3176499510787,1.9010498744210322,,,3,2557,28.0,"95th/99th percentile of daily discharge, training years HY1982-2010"
+332,Traisen at Windpassing,hill (pluvio-nival),holdout,lstm_minus_rf,full,NSE,-0.008366212804496453,-0.01809437615217636,0.012309060808106944,,,3,2557,,
+332,Traisen at Windpassing,hill (pluvio-nival),holdout,lstm_minus_rf,full,CSI_Q95,0.0002339069638657154,-0.029451504794681366,0.03198853747535968,,,3,2557,100.0,"95th/99th percentile of daily discharge, training years HY1982-2010"
+332,Traisen at Windpassing,hill (pluvio-nival),holdout,lstm_minus_rf,full,CSI_Q99,-0.03297491039426523,-0.10000000000000002,0.0,,,3,2557,30.0,"95th/99th percentile of daily discharge, training years HY1982-2010"
+332,Traisen at Windpassing,hill (pluvio-nival),holdout,lstm_minus_rf,full,peak_bias_Q99,-0.9495652569211188,-2.7526503442503767,0.5964632656297459,,,3,2557,30.0,"95th/99th percentile of daily discharge, training years HY1982-2010"
+332,Traisen at Windpassing,hill (pluvio-nival),holdout,rf_minus_persistence,full,NSE,0.31746029190237185,0.15013205992442552,0.4162985095714812,,,3,2557,,
+332,Traisen at Windpassing,hill (pluvio-nival),holdout,rf_minus_persistence,full,CSI_Q95,0.03482151753122653,-0.011674111579150614,0.08657606583007814,,,3,2557,100.0,"95th/99th percentile of daily discharge, training years HY1982-2010"
+332,Traisen at Windpassing,hill (pluvio-nival),holdout,rf_minus_persistence,full,CSI_Q99,-0.07813620071684588,-0.14453929539295393,0.0,,,3,2557,30.0,"95th/99th percentile of daily discharge, training years HY1982-2010"
+332,Traisen at Windpassing,hill (pluvio-nival),holdout,rf_minus_persistence,full,peak_bias_Q99,-22.014853074495612,-37.53898291557451,2.418590355111263,,,3,2557,30.0,"95th/99th percentile of daily discharge, training years HY1982-2010"
+195,Aschach at Kropfmuehle,lowland (pluvial),holdout,lstm_minus_rf,full,NSE,-0.011927488890885907,-0.024928100281609904,0.002655837618821433,,,3,2557,,
+195,Aschach at Kropfmuehle,lowland (pluvial),holdout,lstm_minus_rf,full,CSI_Q95,0.007262939910966271,-0.029396938393111072,0.042906930875827115,,,3,2557,93.0,"95th/99th percentile of daily discharge, training years HY1982-2010"
+195,Aschach at Kropfmuehle,lowland (pluvial),holdout,lstm_minus_rf,full,CSI_Q99,0.0,0.0,0.0,,,3,2557,25.0,"95th/99th percentile of daily discharge, training years HY1982-2010"
+195,Aschach at Kropfmuehle,lowland (pluvial),holdout,lstm_minus_rf,full,peak_bias_Q99,-1.2966099355774503,-3.2439639151659634,-0.07866152049785631,,,3,2557,25.0,"95th/99th percentile of daily discharge, training years HY1982-2010"
+195,Aschach at Kropfmuehle,lowland (pluvial),holdout,rf_minus_persistence,full,NSE,0.4620030665099384,0.3352796227081632,0.6277454810136,,,3,2557,,
+195,Aschach at Kropfmuehle,lowland (pluvial),holdout,rf_minus_persistence,full,CSI_Q95,-0.01770510191562827,-0.03792114242245884,-0.0009825767974906657,,,3,2557,93.0,"95th/99th percentile of daily discharge, training years HY1982-2010"
+195,Aschach at Kropfmuehle,lowland (pluvial),holdout,rf_minus_persistence,full,CSI_Q99,-0.041666666666666664,-0.07317073170731707,0.0,,,3,2557,25.0,"95th/99th percentile of daily discharge, training years HY1982-2010"
+195,Aschach at Kropfmuehle,lowland (pluvial),holdout,rf_minus_persistence,full,peak_bias_Q99,-5.8670587802848075,-13.38541478729242,1.882240648679098,,,3,2557,25.0,"95th/99th percentile of daily discharge, training years HY1982-2010"
+569,Gail at Noetsch,mountain (nivo-pluvial),holdout_zone,persistence,full,NSE,0.44895739082849184,0.3417143341199555,0.5319897529042885,,,0,2557,,
+569,Gail at Noetsch,mountain (nivo-pluvial),holdout_zone,persistence,full,KGE,0.724477146947678,0.6705653307144627,0.7658405001092093,,,0,2557,,
+569,Gail at Noetsch,mountain (nivo-pluvial),holdout_zone,persistence,full,RMSE,20.459106492227555,16.50551919627392,24.190808342468134,,,0,2557,,
+569,Gail at Noetsch,mountain (nivo-pluvial),holdout_zone,persistence,full,POD_Q95,0.6398104265402843,0.4416775542200157,0.7182414946205292,,,0,2557,211.0,"95th/99th percentile of daily discharge, training years HY1982-2010"
+569,Gail at Noetsch,mountain (nivo-pluvial),holdout_zone,persistence,full,FAR_Q95,0.36018957345971564,0.2865793204138973,0.5500510204081632,,,0,2557,211.0,"95th/99th percentile of daily discharge, training years HY1982-2010"
+569,Gail at Noetsch,mountain (nivo-pluvial),holdout_zone,persistence,full,CSI_Q95,0.47038327526132406,0.28625196690523325,0.5581947743467933,,,0,2557,211.0,"95th/99th percentile of daily discharge, training years HY1982-2010"
+569,Gail at Noetsch,mountain (nivo-pluvial),holdout_zone,persistence,full,POD_Q99,0.35294117647058826,0.07984615384615386,0.5238690476190476,,,0,2557,34.0,"95th/99th percentile of daily discharge, training years HY1982-2010"
+569,Gail at Noetsch,mountain (nivo-pluvial),holdout_zone,persistence,full,FAR_Q99,0.6470588235294118,0.4761309523809524,0.9201538461538461,,,0,2557,34.0,"95th/99th percentile of daily discharge, training years HY1982-2010"
+569,Gail at Noetsch,mountain (nivo-pluvial),holdout_zone,persistence,full,CSI_Q99,0.21428571428571427,0.04158333333333333,0.35489338436303985,,,0,2557,34.0,"95th/99th percentile of daily discharge, training years HY1982-2010"
+569,Gail at Noetsch,mountain (nivo-pluvial),holdout_zone,persistence,full,peak_bias_Q99,-34.51786727891484,-59.998183402898874,-23.630953219635895,,,0,2557,34.0,"95th/99th percentile of daily discharge, training years HY1982-2010"
+569,Gail at Noetsch,mountain (nivo-pluvial),holdout_zone,climatology,full,NSE,0.09229618747862334,-0.016998168034417522,0.147346133312828,,,0,2557,,
+569,Gail at Noetsch,mountain (nivo-pluvial),holdout_zone,climatology,full,KGE,0.06313200659475704,0.006160906449828807,0.1267728183964729,,,0,2557,,
+569,Gail at Noetsch,mountain (nivo-pluvial),holdout_zone,climatology,full,RMSE,26.258272548208204,21.080597954983013,30.861397766722355,,,0,2557,,
+569,Gail at Noetsch,mountain (nivo-pluvial),holdout_zone,climatology,full,POD_Q95,0.0,0.0,0.0,,,0,2557,211.0,"95th/99th percentile of daily discharge, training years HY1982-2010"
+569,Gail at Noetsch,mountain (nivo-pluvial),holdout_zone,climatology,full,FAR_Q95,,,,,,0,2557,211.0,"95th/99th percentile of daily discharge, training years HY1982-2010"
+569,Gail at Noetsch,mountain (nivo-pluvial),holdout_zone,climatology,full,CSI_Q95,0.0,0.0,0.0,,,0,2557,211.0,"95th/99th percentile of daily discharge, training years HY1982-2010"
+569,Gail at Noetsch,mountain (nivo-pluvial),holdout_zone,climatology,full,POD_Q99,0.0,0.0,0.0,,,0,2557,34.0,"95th/99th percentile of daily discharge, training years HY1982-2010"
+569,Gail at Noetsch,mountain (nivo-pluvial),holdout_zone,climatology,full,FAR_Q99,,,,,,0,2557,34.0,"95th/99th percentile of daily discharge, training years HY1982-2010"
+569,Gail at Noetsch,mountain (nivo-pluvial),holdout_zone,climatology,full,CSI_Q99,0.0,0.0,0.0,,,0,2557,34.0,"95th/99th percentile of daily discharge, training years HY1982-2010"
+569,Gail at Noetsch,mountain (nivo-pluvial),holdout_zone,climatology,full,peak_bias_Q99,-81.62122450552273,-82.2133154010225,-80.93685046022424,,,0,2557,34.0,"95th/99th percentile of daily discharge, training years HY1982-2010"
+569,Gail at Noetsch,mountain (nivo-pluvial),holdout_zone,rf_local,full,NSE,0.6146168148787331,0.5393664731631108,0.6696265171446201,0.612546720953677,0.6161897755069434,3,2557,,
+569,Gail at Noetsch,mountain (nivo-pluvial),holdout_zone,rf_local,full,KGE,0.6850258987347511,0.6209797437486473,0.7435518748114043,0.6829275871209446,0.687014607099335,3,2557,,
+569,Gail at Noetsch,mountain (nivo-pluvial),holdout_zone,rf_local,full,RMSE,17.109589896408817,13.82970812671546,20.082876313775266,17.074670907371686,17.155514307267207,3,2557,,
+569,Gail at Noetsch,mountain (nivo-pluvial),holdout_zone,rf_local,full,POD_Q95,0.6571879936808847,0.4423076923076923,0.7404971091129811,0.6540284360189573,0.6587677725118484,3,2557,211.0,"95th/99th percentile of daily discharge, training years HY1982-2010"
+569,Gail at Noetsch,mountain (nivo-pluvial),holdout_zone,rf_local,full,FAR_Q95,0.2790241344075812,0.22176656495204883,0.4334057971014489,0.2774869109947644,0.27979274611398963,3,2557,211.0,"95th/99th percentile of daily discharge, training years HY1982-2010"
+569,Gail at Noetsch,mountain (nivo-pluvial),holdout_zone,rf_local,full,CSI_Q95,0.5239279588336192,0.33116883116883117,0.6079538720788118,0.5227272727272727,0.5245283018867924,3,2557,211.0,"95th/99th percentile of daily discharge, training years HY1982-2010"
+569,Gail at Noetsch,mountain (nivo-pluvial),holdout_zone,rf_local,full,POD_Q99,0.3235294117647059,0.0798461538461539,0.46153846153846156,0.3235294117647059,0.3235294117647059,3,2557,34.0,"95th/99th percentile of daily discharge, training years HY1982-2010"
+569,Gail at Noetsch,mountain (nivo-pluvial),holdout_zone,rf_local,full,FAR_Q99,0.3756449948400413,0.3,0.6,0.35294117647058826,0.42105263157894735,3,2557,34.0,"95th/99th percentile of daily discharge, training years HY1982-2010"
+569,Gail at Noetsch,mountain (nivo-pluvial),holdout_zone,rf_local,full,CSI_Q99,0.2706349206349207,0.07130541871921187,0.37256563642406104,0.2619047619047619,0.275,3,2557,34.0,"95th/99th percentile of daily discharge, training years HY1982-2010"
+569,Gail at Noetsch,mountain (nivo-pluvial),holdout_zone,rf_local,full,peak_bias_Q99,-50.199729713140336,-64.59525344438201,-43.72810051263318,-50.3518651610042,-49.92076437460637,3,2557,34.0,"95th/99th percentile of daily discharge, training years HY1982-2010"
+569,Gail at Noetsch,mountain (nivo-pluvial),holdout_zone,lstm,full,NSE,0.42957567064027113,0.3372539588690178,0.5275835742808951,0.40856059801685696,0.44558896113604474,3,2557,,
+569,Gail at Noetsch,mountain (nivo-pluvial),holdout_zone,lstm,full,KGE,0.4581223908326189,0.3484715965993088,0.579285616620501,0.45620710557622546,0.4593005496199377,3,2557,,
+569,Gail at Noetsch,mountain (nivo-pluvial),holdout_zone,lstm,full,RMSE,20.81388306255489,16.087061983155596,25.05124373783381,20.52154274016858,21.19577003854025,3,2557,,
+569,Gail at Noetsch,mountain (nivo-pluvial),holdout_zone,lstm,full,POD_Q95,0.330173775671406,0.10204081632653061,0.45268966711485953,0.3175355450236967,0.35545023696682465,3,2557,211.0,"95th/99th percentile of daily discharge, training years HY1982-2010"
+569,Gail at Noetsch,mountain (nivo-pluvial),holdout_zone,lstm,full,FAR_Q95,0.1784531744769451,0.0,0.5178571428571429,0.028985507246376812,0.27956989247311825,3,2557,211.0,"95th/99th percentile of daily discharge, training years HY1982-2010"
+569,Gail at Noetsch,mountain (nivo-pluvial),holdout_zone,lstm,full,CSI_Q95,0.3063809415228081,0.08870967741935484,0.44140625,0.28270042194092826,0.3218884120171674,3,2557,211.0,"95th/99th percentile of daily discharge, training years HY1982-2010"
+569,Gail at Noetsch,mountain (nivo-pluvial),holdout_zone,lstm,full,POD_Q99,0.0,0.0,0.0,0.0,0.0,3,2557,34.0,"95th/99th percentile of daily discharge, training years HY1982-2010"
+569,Gail at Noetsch,mountain (nivo-pluvial),holdout_zone,lstm,full,FAR_Q99,,,,,,3,2557,34.0,"95th/99th percentile of daily discharge, training years HY1982-2010"
+569,Gail at Noetsch,mountain (nivo-pluvial),holdout_zone,lstm,full,CSI_Q99,0.0,0.0,0.0,0.0,0.0,3,2557,34.0,"95th/99th percentile of daily discharge, training years HY1982-2010"
+569,Gail at Noetsch,mountain (nivo-pluvial),holdout_zone,lstm,full,peak_bias_Q99,-71.43536079562568,-75.32155548085785,-67.11598419387849,-72.72776811418056,-70.26207608324911,3,2557,34.0,"95th/99th percentile of daily discharge, training years HY1982-2010"
+569,Gail at Noetsch,mountain (nivo-pluvial),holdout_zone,lstm_minus_persistence,full,NSE,-0.019381720188220708,-0.11157423965648433,0.06896421656573487,,,3,2557,,
+569,Gail at Noetsch,mountain (nivo-pluvial),holdout_zone,lstm_minus_persistence,full,CSI_Q95,-0.16400233373851597,-0.26671221314225513,-0.07111123709626327,,,3,2557,211.0,"95th/99th percentile of daily discharge, training years HY1982-2010"
+569,Gail at Noetsch,mountain (nivo-pluvial),holdout_zone,lstm_minus_persistence,full,CSI_Q99,-0.21428571428571427,-0.3548933843630399,-0.04158333333333341,,,3,2557,34.0,"95th/99th percentile of daily discharge, training years HY1982-2010"
+569,Gail at Noetsch,mountain (nivo-pluvial),holdout_zone,lstm_minus_persistence,full,peak_bias_Q99,-36.91749351671084,-47.38170949698535,-13.345027536326732,,,3,2557,34.0,"95th/99th percentile of daily discharge, training years HY1982-2010"
+569,Gail at Noetsch,mountain (nivo-pluvial),holdout_zone,lstm_minus_rf_local,full,NSE,-0.18504114423846196,-0.24303856618791714,-0.12103297059495904,,,3,2557,,
+569,Gail at Noetsch,mountain (nivo-pluvial),holdout_zone,lstm_minus_rf_local,full,CSI_Q95,-0.2175470173108111,-0.32731755967020465,-0.11160022474215132,,,3,2557,211.0,"95th/99th percentile of daily discharge, training years HY1982-2010"
+569,Gail at Noetsch,mountain (nivo-pluvial),holdout_zone,lstm_minus_rf_local,full,CSI_Q99,-0.2706349206349207,-0.3722593249819569,-0.07136141636141642,,,3,2557,34.0,"95th/99th percentile of daily discharge, training years HY1982-2010"
+569,Gail at Noetsch,mountain (nivo-pluvial),holdout_zone,lstm_minus_rf_local,full,peak_bias_Q99,-21.235631082485348,-26.102816127849344,-8.732578698783385,,,3,2557,34.0,"95th/99th percentile of daily discharge, training years HY1982-2010"

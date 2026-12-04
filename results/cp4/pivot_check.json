@@ -1,0 +1,39 @@
+[
+  {
+    "key": "D1",
+    "passed": true,
+    "n_basins": 2,
+    "action": "Continue with RF as the twin's model."
+  },
+  {
+    "key": "D1_lstm",
+    "passed": false,
+    "n_basins": 1,
+    "action": "LSTM is kept as a comparison only, with no further development."
+  },
+  {
+    "key": "D2",
+    "passed": false,
+    "n_basins": 1,
+    "action": "Operational alert set at Q95 (pre-alert); Q99 is still reported but not used as the alert threshold.",
+    "holdout_agrees": true
+  },
+  {
+    "key": "D3a",
+    "passed": true,
+    "n_basins": 3,
+    "action": "The twin is framed as needing a precipitation forecast."
+  },
+  {
+    "key": "D3b",
+    "passed": true,
+    "n_basins": 3,
+    "action": "Peaks stay under-predicted even with perfect future meteo: list model / loss options for CP5/CP6 with a time cost (not implemented)."
+  },
+  {
+    "key": "D4",
+    "passed": false,
+    "n_basins": 0,
+    "action": "No transfer advantage shown for the LSTM on the unseen zone."
+  }
+]

@@ -1,0 +1,7 @@
+attribute,zone,train_min,train_max,inside
+area_calc,907.917,312.766,729.386,False
+elev_mean,1341.0,434.0,2259.0,True
+slope_mean,334.0,60.0,402.0,True
+strm_dens,0.85,0.42,0.65,False
+forest_fra,0.594,0.137,0.744,True
+glac_fra,0.0,0.0,0.076,True

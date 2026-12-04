@@ -154,5 +154,290 @@
     },
     "rf_seconds": 698.1,
     "runtime_s": 701.5
+  },
+  "holdout": {
+    "git_commit": "c87b571a10d02f6ffbf284cb20d51be87f6368bf",
+    "git_dirty": false,
+    "git_dirty_rule": "uncommitted changes under ['src', 'tests', 'configs', 'requirements.txt']",
+    "git_dirty_code_paths": [],
+    "git_other_changed_paths": [],
+    "neuralhydrology": "1.13.0",
+    "torch": "2.14.1",
+    "packages": {
+      "python": "3.10.0",
+      "numpy": "2.2.6",
+      "pandas": "2.3.3",
+      "scikit-learn": "1.7.2",
+      "matplotlib": "3.10.9",
+      "pyyaml": "6.0.3",
+      "platform": "macOS-27.2.1-arm64-arm-64bit"
+    },
+    "config_holdout": {
+      "nh_data_dir": "data/nh_holdout",
+      "runs_dir": "data/nh_runs_holdout",
+      "seeds": [
+        0,
+        1,
+        2
+      ],
+      "max_minutes_per_run": 25,
+      "threshold_def": "95th/99th percentile of daily discharge, training years HY1982-2010"
+    },
+    "config_zone": {
+      "id": 569,
+      "name": "Gail at Noetsch",
+      "regime": "mountain (nivo-pluvial)",
+      "upstream": [
+        567,
+        568
+      ],
+      "local_rf": true
+    },
+    "train_periods_issue": [
+      [
+        "1981-12-31",
+        "2010-09-28"
+      ]
+    ],
+    "test_period_issue": [
+      "2010-09-29",
+      "2017-09-28"
+    ],
+    "lstm_runs_same_commit": false,
+    "lstm_runs_commits": [
+      "a15d05a93095c19954608386b54ff558c9173bbc",
+      "c87b571a10d02f6ffbf284cb20d51be87f6368bf"
+    ],
+    "lstm_runs_all_clean": true,
+    "lstm_runs": [
+      {
+        "run": "lstm_holdout_s0",
+        "seed": 0,
+        "git_commit": "a15d05a93095c19954608386b54ff558c9173bbc",
+        "git_dirty": false,
+        "finished": "2026-12-04T17:03:48",
+        "threads": 4,
+        "epochs": 30,
+        "n_train_samples": 31497,
+        "n_train_samples_per_basin": {
+          "533": 10499,
+          "332": 10499,
+          "195": 10499
+        },
+        "attribute_scaler_from_training_basins_only": true,
+        "seconds": {
+          "init": 2.9,
+          "train": 914.7,
+          "test": 6.8,
+          "per_epoch": 30.49,
+          "total": 924.4
+        }
+      },
+      {
+        "run": "lstm_holdout_s1",
+        "seed": 1,
+        "git_commit": "c87b571a10d02f6ffbf284cb20d51be87f6368bf",
+        "git_dirty": false,
+        "finished": "2026-12-04T17:42:26",
+        "threads": 4,
+        "epochs": 30,
+        "n_train_samples": 31497,
+        "n_train_samples_per_basin": {
+          "533": 10499,
+          "332": 10499,
+          "195": 10499
+        },
+        "attribute_scaler_from_training_basins_only": true,
+        "seconds": {
+          "init": 1.9,
+          "train": 935.7,
+          "test": 6.7,
+          "per_epoch": 31.19,
+          "total": 944.2
+        }
+      },
+      {
+        "run": "lstm_holdout_s2",
+        "seed": 2,
+        "git_commit": "c87b571a10d02f6ffbf284cb20d51be87f6368bf",
+        "git_dirty": false,
+        "finished": "2026-12-04T17:58:16",
+        "threads": 4,
+        "epochs": 30,
+        "n_train_samples": 31497,
+        "n_train_samples_per_basin": {
+          "533": 10499,
+          "332": 10499,
+          "195": 10499
+        },
+        "attribute_scaler_from_training_basins_only": true,
+        "seconds": {
+          "init": 0.2,
+          "train": 943.6,
+          "test": 6.1,
+          "per_epoch": 31.45,
+          "total": 949.9
+        }
+      }
+    ],
+    "lstm_total_hours": 0.78,
+    "rf_seconds": {
+      "533": 8.5,
+      "332": 10.0,
+      "195": 9.3,
+      "569": 9.3
+    },
+    "per_basin": {
+      "533": {
+        "role": "training basin",
+        "n_train_days": 10499,
+        "train_target_range": [
+          "1982-01-02",
+          "2010-09-30"
+        ],
+        "n_holdout_samples": 2557,
+        "n_days_evaluated": 2557,
+        "n_days_dropped_no_lstm": 0,
+        "days_per_hy": {
+          "2011": 365,
+          "2012": 366,
+          "2013": 365,
+          "2014": 365,
+          "2015": 365,
+          "2016": 366,
+          "2017": 365
+        },
+        "lstm_negative_predictions": {
+          "0": 0,
+          "1": 0,
+          "2": 0
+        },
+        "thresholds": {
+          "Q95": 63.600200000000015,
+          "Q99": 86.21402000000005
+        },
+        "n_days_above_Q95": 113,
+        "n_days_above_Q99": 28
+      },
+      "332": {
+        "role": "training basin",
+        "n_train_days": 10499,
+        "train_target_range": [
+          "1982-01-02",
+          "2010-09-30"
+        ],
+        "n_holdout_samples": 2557,
+        "n_days_evaluated": 2557,
+        "n_days_dropped_no_lstm": 0,
+        "days_per_hy": {
+          "2011": 365,
+          "2012": 366,
+          "2013": 365,
+          "2014": 365,
+          "2015": 365,
+          "2016": 366,
+          "2017": 365
+        },
+        "lstm_negative_predictions": {
+          "0": 1,
+          "1": 1,
+          "2": 1
+        },
+        "thresholds": {
+          "Q95": 34.056500000000014,
+          "Q99": 64.92916000000008
+        },
+        "n_days_above_Q95": 100,
+        "n_days_above_Q99": 30
+      },
+      "195": {
+        "role": "training basin",
+        "n_train_days": 10499,
+        "train_target_range": [
+          "1982-01-02",
+          "2010-09-30"
+        ],
+        "n_holdout_samples": 2557,
+        "n_days_evaluated": 2557,
+        "n_days_dropped_no_lstm": 0,
+        "days_per_hy": {
+          "2011": 365,
+          "2012": 366,
+          "2013": 365,
+          "2014": 365,
+          "2015": 365,
+          "2016": 366,
+          "2017": 365
+        },
+        "lstm_negative_predictions": {
+          "0": 1,
+          "1": 0,
+          "2": 2
+        },
+        "thresholds": {
+          "Q95": 12.986100000000004,
+          "Q99": 35.715100000000156
+        },
+        "n_days_above_Q95": 93,
+        "n_days_above_Q99": 25
+      },
+      "569": {
+        "role": "zone (unseen in LSTM training)",
+        "n_train_days": 10499,
+        "train_target_range": [
+          "1982-01-02",
+          "2010-09-30"
+        ],
+        "n_holdout_samples": 2557,
+        "n_days_evaluated": 2557,
+        "n_days_dropped_no_lstm": 0,
+        "days_per_hy": {
+          "2011": 365,
+          "2012": 366,
+          "2013": 365,
+          "2014": 365,
+          "2015": 365,
+          "2016": 366,
+          "2017": 365
+        },
+        "lstm_negative_predictions": {
+          "0": 0,
+          "1": 0,
+          "2": 0
+        },
+        "thresholds": {
+          "Q95": 65.84370000000003,
+          "Q99": 122.37666000000003
+        },
+        "n_days_above_Q95": 211,
+        "n_days_above_Q99": 34
+      }
+    },
+    "events": [
+      {
+        "basin_id": "533",
+        "peak_date": "2014-07-31",
+        "obs_peak": "180.746"
+      },
+      {
+        "basin_id": "332",
+        "peak_date": "2014-05-16",
+        "obs_peak": "401.042"
+      },
+      {
+        "basin_id": "195",
+        "peak_date": "2011-01-14",
+        "obs_peak": "117.246"
+      }
+    ],
+    "runtime_s": 39.5,
+    "lstm_runs_code_identical": {
+      "commits": [
+        "a15d05a",
+        "c87b571"
+      ],
+      "check": "git diff --stat a15d05a c87b571 -- src tests configs requirements.txt -> empty",
+      "c87b571_adds": "CP4 ablation results and paper/ files only"
+    }
   }
 }
