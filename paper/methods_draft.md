@@ -96,6 +96,8 @@ gauge's own discharge in m³/s and cannot be transferred between basins.
 
 **Unseen event.** For each study basin, the event is the target day with the largest observed discharge
 in HY2011-2017, selected from observations only; forecasts issued two days earlier are compared with it.
+An alert is counted as issued for the event if the forecast made at *t*−2 (two days before the event day)
+exceeds Q95 or Q99, respectively.
 
 ## 2.6 Alert thresholds
 
@@ -111,8 +113,8 @@ We report the Nash-Sutcliffe efficiency, NSE [@nash1970river], and day-based ale
 contingency table of forecast and observed exceedances [@jolliffe2012verification]: probability of
 detection POD = H/(H+M), false alarm ratio FAR = F/(H+F) and critical success index
 CSI = H/(H+M+F), with H hits, M misses and F false alarms; a score is undefined when its denominator is 0.
-NSE rewards average days and is known to be weak at peaks [@gupta2009decomposition], so peaks are
-assessed with a peak bias on the days with observed discharge above Q99:
+NSE-based calibration tends to underestimate flow variability and hence peaks [@gupta2009decomposition],
+so peaks are assessed with a peak bias on the days with observed discharge above Q99:
 
 <p class="eq">PB = 100 · Σ<sub>i</sub> (q̂<sub>i</sub> − q<sub>i</sub>) / Σ<sub>i</sub> q<sub>i</sub> &nbsp;[%], &nbsp;over the days i with q<sub>i</sub> &gt; Q99,</p>
 
@@ -138,11 +140,14 @@ ablated. Each variant is compared with the full model by the paired bootstrap ab
 ## 2.9 Pre-registered decision criteria
 
 Before the hold-out was evaluated, the decision rules of the checkpoint were committed to the
-repository (`configs/cp4.yaml`). In short: (D1) RF remains the twin's model if, on the hold-out, it has
+repository (`configs/cp4.yaml`, commit a15d05a), together with the zone basin, all ablation variants
+(including the own-gauge variant) and criterion D4; the file has not changed since. In short: (D1) RF remains the twin's model if, on the hold-out, it has
 a higher NSE than persistence and a CSI@Q95 at least equal to persistence in at least two of three
 basins; the LSTM is developed further only if LSTM − RF in NSE or CSI@Q95 is positive with a 90 % interval
 excluding 0 in at least two basins. (D2) If RF does not beat persistence in CSI@Q99 in at least two
-basins on the development folds, the operational alert is set at Q95 and Q99 is reported only. (D3a) If
+basins on the development folds, the operational alert is set at Q95 and Q99 is reported only. The
+development-fold values for D2 were already known from the previous checkpoint, so D2 is not a blind
+test; the hold-out values are reported next to them and confirm the decision. (D3a) If
 the perfect-forecast variant improves CSI@Q99 or the absolute peak bias with an interval excluding 0 in
 at least two basins, future precipitation is a limiting input; (D3b) if peaks remain under-predicted
 with perfect meteorology (interval of the peak bias below 0 in at least two basins), the model or its

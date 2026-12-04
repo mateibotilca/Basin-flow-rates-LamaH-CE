@@ -5,7 +5,7 @@ paper/references.bib; an unknown key stops the build (citations are never invent
 The reference list contains the cited entries only. PDF via headless Google Chrome.
 
 Usage:
-    python paper/build_pdf.py paper/methods_draft.md
+    python paper/build_pdf.py paper/methods_draft.md [paper/CP4_H7_methods.pdf]
 """
 from __future__ import annotations
 
@@ -137,7 +137,7 @@ def main() -> None:
     html = src.with_suffix(".html")
     html.write_text(f"<!DOCTYPE html><html><head><meta charset='utf-8'><style>{CSS}</style></head>"
                     f"<body>{head}{body}</body></html>", encoding="utf-8")
-    pdf = src.with_suffix(".pdf")
+    pdf = Path(sys.argv[2]).resolve() if len(sys.argv) > 2 else src.with_suffix(".pdf")
     subprocess.run([CHROME, "--headless", "--disable-gpu", "--no-pdf-header-footer",
                     f"--print-to-pdf={pdf}", html.as_uri()], check=True, capture_output=True)
     print(f"{len(cited)} references cited; written {html} and {pdf}")
