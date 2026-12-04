@@ -11,14 +11,18 @@ interpretation -> decision), one layer per checkpoint.
 configs/    basins.yaml - basins, inputs, paths (the only file you edit)
             cp2.yaml - CP2 protocol, features, baselines, metrics
             cp3.yaml - CP3 LSTM v1, LSTM folds, matched RF, extra metrics
+            cp4.yaml - CP4 hold-out, zone basin, ablation variants, pivot criteria
 src/data/   CP1 observation layer: readers, selection, ingestion, figures
 src/features/    CP2 samples, targets, representations A and B
 src/evaluation/  CP2 folds + hold-out guard, metrics + bootstrap, figures
 src/baselines/   CP2 persistence, climatology, Random Forest, entry point run_cp2
 src/learning/    CP3 NH export (representation C), LSTM folds, LSTM runs, evaluation
+src/prediction/  CP4 source ablation, hold-out / zone export, hold-out LSTM runs, evaluation
+                 (pivot check: src/evaluation/pivot_check.py)
 tests/      smoke_test.py - runs the whole pipeline on fake data
             test_cp2.py - leakage and protocol tests (pytest)
             test_cp3.py - CP3 alignment, LSTM folds, agreement with NeuralHydrology
+            test_cp4.py - ablation columns, causality of the variants, hold-out fold, pivot rules
 notebooks/  exploration only (nothing the results depend on)
 results/    tables and figures per checkpoint (results/cp1/ ...)
 paper/      article sources
@@ -145,6 +149,39 @@ purge; training issue dates after a block start 367 days (seq_length + 2) after 
 re-fitted on exactly the LSTM training days of each fold; all models are scored on the
 CP2 test days that have an LSTM prediction (the first block loses the days without 365
 days of history). CP2 numbers in `results/cp2/` are unchanged.
+
+## CP4 - how to run (CPU: ~15 min RF ablation + ~50 min hold-out LSTM on an M1)
+
+CP4 tests the twin on unseen cases and ablates its input sources. Every decision (hold-out,
+zone basin 569, the exact feature columns of each ablation variant, the pre-registered pivot
+criteria) is in `configs/cp4.yaml`; the rest comes from cp3.yaml / cp2.yaml.
+
+1. Checks: `python -m tests.smoke_test` (CP1 + CP2 + CP3 + CP4) and `pytest -q`.
+2. **Commit the code and `configs/cp4.yaml` before any real run.** The hold-out
+   (HY2011-2017) is evaluated once with this frozen configuration. CP4 `git_dirty` is computed
+   on `src/`, `tests/`, `configs/`, `requirements.txt` only.
+3. Source ablation (RF-A, development folds, matched CP3 protocol; `full` must reproduce
+   the CP3 RF numbers, asserted):
+   ```
+   python -m src.prediction.ablation --config configs/cp4.yaml
+   ```
+4. Zone basin table (CP1 code) + NH export with the hold-out targets (outside git):
+   ```
+   python -m src.prediction.export_holdout --config configs/cp4.yaml   # -> data/nh_holdout/
+   ```
+5. Hold-out LSTM v1 (CP3 configuration, trained on HY1982-2010, 3 seeds, resumable):
+   ```
+   caffeinate -i python -m src.prediction.run_holdout_lstm --config configs/cp4.yaml --max-runs 1  # timing
+   caffeinate -i python -m src.prediction.run_holdout_lstm --config configs/cp4.yaml
+   python -m src.prediction.run_holdout_lstm --config configs/cp4.yaml --status
+   ```
+6. Evaluate hold-out, unseen zone (569) and unseen event, then the pivot check:
+   ```
+   python -m src.prediction.evaluate_holdout --config configs/cp4.yaml
+   python -m src.evaluation.pivot_check --config configs/cp4.yaml
+   ```
+   -> `results/cp4/ablation_H7.csv`, `holdout_H7.csv`, `table_ablation.md`, `table_holdout.md`,
+      `table_events.md`, `fig_ablation`, `fig_events`, `pivot_check.md`, `run_info.json`
 
 ## Design decisions fixed at CP1
 

@@ -1,6 +1,8 @@
 """Smoke test: build a small fake LamaH-CE folder and run the full CP1 pipeline on it,
 then the CP2 pipeline (features, folds, baselines, metrics, figures) on its output, then
-the CP3 pipeline (NH export, a tiny LSTM on every fold, matched evaluation).
+the CP3 pipeline (NH export, a tiny LSTM on every fold, matched evaluation), then the CP4
+pipeline (zone basin + hold-out export, tiny hold-out LSTM, ablation, hold-out / zone / event
+evaluation, pivot check).
 
 It checks that your Python environment works before you point the config at the
 real data. The fake files imitate the documented format (semicolon separator,
@@ -23,6 +25,7 @@ import pandas as pd
 import yaml
 
 BASINS = {533: [530, 532], 332: [328, 331], 195: [193, 194]}
+ZONE = {569: [567, 568]}          # CP4 unseen-zone basin (reserve basin of configs/basins.yaml)
 METEO = ["prec", "2m_temp_mean", "2m_temp_min", "2m_temp_max", "swe", "volsw_123"]
 
 
@@ -40,7 +43,7 @@ def make_fake_lamah(root: Path, seed: int = 0) -> None:
     run_dir.mkdir(parents=True)
     met_dir.mkdir(parents=True)
 
-    ids = sorted({i for b, ups in BASINS.items() for i in [b, *ups]})
+    ids = sorted({i for b, ups in {**BASINS, **ZONE}.items() for i in [b, *ups]})
     for gid in ids:
         base = 10 + 8 * np.sin(2 * np.pi * (doy - 90) / 365.25)
         spikes = rng.gamma(0.3, 15, len(d))
@@ -52,7 +55,7 @@ def make_fake_lamah(root: Path, seed: int = 0) -> None:
         df["ckhs"], df["qceq"], df["qcol"] = 1, 0, 0
         df.to_csv(run_dir / f"ID_{gid}.csv", sep=";", index=False)
 
-    for bid in BASINS:
+    for bid in {**BASINS, **ZONE}:
         df = cal.copy()
         df["DOY"] = doy
         df["prec"] = np.round(rng.gamma(0.6, 5, len(d)), 2)
@@ -96,6 +99,7 @@ def main() -> None:
         print("CP1 smoke OK")
         smoke_cp2(tmp, cfg_path)
         smoke_cp3(tmp)
+        smoke_cp4(tmp)
         print("SMOKE TEST OK")
 
 
@@ -140,7 +144,8 @@ def smoke_cp3(tmp: Path) -> None:
     attr_dir = tmp / "LamaH-CE" / "A_basins_total_upstrm" / "1_attributes"
     attr_dir.mkdir(parents=True, exist_ok=True)
     cols = cfg3["nh_data"]["static_attributes"]
-    pd.DataFrame({"ID": list(BASINS), **{c: [1.0 + i + 2 * j for j in range(len(BASINS))] for i, c in enumerate(cols)}}
+    ids = [*BASINS, *ZONE]
+    pd.DataFrame({"ID": ids, **{c: [1.0 + i + 2 * j for j in range(len(ids))] for i, c in enumerate(cols)}}
                  ).to_csv(attr_dir / "Catchment_attributes.csv", sep=";", index=False)
     cfg3["cp2_config"] = str(tmp / "cfg_cp2.yaml")
     cfg3["results_dir"] = str(tmp / "results_cp3")
@@ -172,6 +177,58 @@ def smoke_cp3(tmp: Path) -> None:
     info = json.load(open(res / "run_info.json", encoding="utf-8"))
     assert len(info["lstm_runs"]) == 12 and all(v > 0 for v in info["test_days_dropped"].values())
     print("CP3 smoke OK")
+
+
+def smoke_cp4(tmp: Path) -> None:
+    """CP4 on the fake data: zone table + hold-out export, a tiny hold-out LSTM (2 seeds), the
+    ablation (must reproduce the CP3 smoke RF), hold-out / zone / event evaluation, pivot check."""
+    cfg4 = yaml.safe_load(open("configs/cp4.yaml", encoding="utf-8"))
+    cfg4["cp3_config"] = str(tmp / "cfg_cp3.yaml")
+    cfg4["results_dir"] = str(tmp / "results_cp4")
+    cfg4["ablation"].update({"cp3_results": str(tmp / "results_cp3" / "results_v1_H7.csv"),
+                             "cp3_preds_dir": str(tmp / "results_cp3" / "preds"), "seeds": [0]})
+    cfg4["holdout"].update({"nh_data_dir": str(tmp / "nh_holdout"), "runs_dir": str(tmp / "nh_runs_holdout"),
+                            "seeds": [0, 1]})
+    cfg4["pivot"]["D2"]["source"] = cfg4["ablation"]["cp3_results"]
+    cfg_path = tmp / "cfg_cp4.yaml"
+    yaml.safe_dump(cfg4, open(cfg_path, "w", encoding="utf-8"), sort_keys=False)
+    for mod, extra in [("src.prediction.export_holdout", []),
+                       ("src.prediction.run_holdout_lstm", ["--allow-dirty", "--max-runs", "1"]),
+                       ("src.prediction.run_holdout_lstm", ["--allow-dirty"]),
+                       ("src.prediction.run_holdout_lstm", ["--status"]),
+                       ("src.prediction.ablation", []),
+                       ("src.prediction.evaluate_holdout", []),
+                       ("src.evaluation.pivot_check", [])]:
+        r = subprocess.run([sys.executable, "-m", mod, "--config", str(cfg_path), *extra],
+                           capture_output=True, text=True)
+        print(r.stdout[-900:])
+        if r.returncode != 0:
+            print(r.stderr[-6000:])
+            raise SystemExit(f"SMOKE TEST FAILED (CP4: {mod})")
+    res = tmp / "results_cp4"
+    expected = ["ablation_H7.csv", "ablation_columns.csv", "table_ablation.md", "fig_ablation.png",
+                "fig_ablation.pdf", "holdout_H7.csv", "table_holdout.md", "table_events.md", "fig_events.png",
+                "fig_events.pdf", "pivot_check.md", "pivot_check.json", "run_info.json", "zone_gap_report.csv",
+                "zone_attributes.csv", "preds/lstm_holdout_s0.csv", "preds/lstm_holdout_s1.csv"]
+    missing = [f for f in expected if not (res / f).exists()]
+    if missing:
+        raise SystemExit(f"SMOKE TEST FAILED, missing CP4 outputs: {missing}")
+    ab = pd.read_csv(res / "ablation_H7.csv")
+    assert set(ab.variant) == set(cfg4["ablation"]["variants"]), set(ab.variant)
+    assert (ab.split == "dev_cv").all()
+    ho = pd.read_csv(res / "holdout_H7.csv")
+    assert set(ho.split) == {"holdout", "holdout_zone"}
+    assert set(ho[ho.split == "holdout_zone"].basin_id) == set(ZONE)
+    assert set(ho[ho.split == "holdout"].model) == {"persistence", "climatology", "rf", "lstm",
+                                                    "lstm_minus_rf", "rf_minus_persistence"}
+    assert set(ho[ho.split == "holdout_zone"].model) == {"persistence", "climatology", "rf_local", "lstm",
+                                                         "lstm_minus_persistence", "lstm_minus_rf_local"}
+    info = json.load(open(res / "run_info.json", encoding="utf-8"))
+    assert {"ablation", "holdout"} <= set(info) and info["ablation"]["cp3_check_numbers"] > 0
+    assert all(r["attribute_scaler_from_training_basins_only"] for r in info["holdout"]["lstm_runs"])
+    for b, st in info["holdout"]["per_basin"].items():
+        assert st["train_target_range"][1] <= "2010-09-30", (b, st["train_target_range"])
+    print("CP4 smoke OK")
 
 
 if __name__ == "__main__":

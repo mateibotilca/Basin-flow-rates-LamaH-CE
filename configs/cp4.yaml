@@ -1,0 +1,129 @@
+# CP4 configuration: unseen years (hold-out), unseen zone (basin 569), unseen event,
+# RF source ablation and the pre-registered pivot criteria (docs/CP4_brief.md).
+# Everything not set here is inherited from CP3 (configs/cp3.yaml) and CP2 (configs/cp2.yaml):
+# basins, task, features, hyper-parameters, seeds, thresholds, metrics, bootstrap, peak bias.
+# This file is committed BEFORE any real CP4 run; nothing in it is changed after the
+# hold-out results are seen.
+
+cp3_config: "configs/cp3.yaml"
+results_dir: "results/cp4"
+
+# ----------------------------------------------------------------------------- git
+# git_dirty of CP4 = uncommitted changes under these paths only; other modified / untracked
+# paths (results, paper) are listed in run_info but do not make a run dirty.
+git_code_paths: [src, tests, configs, requirements.txt]
+
+# ----------------------------------------------------------------------------- source ablation
+# RF-A, matched CP3 protocol: 6 blocked folds of HY1982-2010, LSTM training days, the same
+# evaluation days as CP3 (read from results/cp3/preds), CP2 hyper-parameters, seeds below.
+ablation:
+  cp3_results: "results/cp3/results_v1_H7.csv"   # `full` must reproduce its rf rows exactly
+  cp3_preds_dir: "results/cp3/preds"              # LSTM test predictions -> the 10499 days
+  seeds: [0, 1, 2]
+  # Real RF-A feature columns (src/features/build_features.py with cp2 A_engineered, read from
+  # the processed tables on 2026-12-04), grouped by source. Every basin's RF-A columns must be
+  # exactly the union of these groups (asserted).
+  feature_groups:
+    own_q: [q_target_lag0, q_target_lag1, q_target_lag2, q_target_lag3, q_target_lag4,
+            q_target_lag5, q_target_lag6, dq_target_1]
+    upstream:
+      533: [q_up_530_lag0, q_up_530_lag1, q_up_530_lag2, q_up_532_lag0, q_up_532_lag1, q_up_532_lag2]
+      332: [q_up_328_lag0, q_up_328_lag1, q_up_328_lag2, q_up_331_lag0, q_up_331_lag1, q_up_331_lag2]
+      195: [q_up_193_lag0, q_up_193_lag1, q_up_193_lag2, q_up_194_lag0, q_up_194_lag1, q_up_194_lag2]
+    forcing: [prec_lag0, prec_lag1, prec_lag2, prec_sum3, prec_sum7, prec_sum30,
+              2m_temp_mean_lag0, 2m_temp_mean_mean7, 2m_temp_min_lag0, 2m_temp_max_lag0]
+    states: [swe_lag0, dswe_1, dswe_3, volsw_123_lag0]
+    calendar: [doy_sin, doy_cos]                  # never dropped
+  # drop: feature groups removed from `full`; add_future: {variable: [k]} adds the value of
+  # day t+k as column `<variable>_lead<k>` (perfect forecast, upper bound only).
+  variants:
+    full:          {drop: []}
+    no_meteo:      {drop: [forcing, states]}
+    no_forcing:    {drop: [forcing]}
+    no_states:     {drop: [states]}
+    no_upstream:   {drop: [upstream]}
+    no_own_q:      {drop: [own_q]}
+    perfect_meteo:
+      drop: []
+      add_future: {prec: [1, 2], 2m_temp_mean: [1, 2]}
+      columns_added: [prec_lead1, prec_lead2, 2m_temp_mean_lead1, 2m_temp_mean_lead2]
+      upper_bound: true                           # reported separately, never in main results
+  delta_metrics: [NSE, CSI_Q95, CSI_Q99, peak_bias_Q99, abs_peak_bias_Q99]
+  # abs_peak_bias_Q99: Delta = |PB_variant| - |PB_full| (negative = closer to 0)
+
+# ----------------------------------------------------------------------------- hold-out
+# Train on HY1982-2010 (development_hy of cp2.yaml), test on HY2011-2017 (holdout_hy).
+# A sample belongs to a period by its TARGET date (CP2 convention). Training days of every
+# model = the LSTM training target days (365-day history required), as in CP3.
+holdout:
+  nh_data_dir: "data/nh_holdout"   # outside git; the CP3 export in data/nh is not touched
+  runs_dir: "data/nh_runs_holdout" # NH run folders, raw predictions, run info (outside git)
+  seeds: [0, 1, 2]                 # LSTM and RF
+  # LSTM v1 = exactly the cp3.yaml `lstm` block (30 epochs, no validation period).
+  max_minutes_per_run: 25          # stop and ask above this (expected ~15-16 min)
+  threshold_def: "95th/99th percentile of daily discharge, training years HY1982-2010"
+
+# ----------------------------------------------------------------------------- unseen zone
+# Reserve basin of configs/basins.yaml. Not in the LSTM training basins; only in its test
+# basin file. Its processed table is built with the CP1 code into processed_dir.
+zone:
+  id: 569
+  name: "Gail at Noetsch"
+  regime: "mountain (nivo-pluvial)"
+  upstream: [567, 568]
+  local_rf: true                   # local RF-A on 569's own HY1982-2010: upper reference
+
+# ----------------------------------------------------------------------------- unseen event
+events:
+  window_days: 10                  # plot target dates peak-10 .. peak+10
+
+# ----------------------------------------------------------------------------- pivot criteria
+# Pre-registered (committed before the hold-out run). Checked by src/evaluation/pivot_check.py.
+# point = mean over seeds (full precision); ci = 90 % HY-bootstrap interval.
+pivot:
+  min_basins: 2                    # "in at least 2 of 3 basins"
+  basins: [533, 332, 195]
+  D1:
+    title: "Main model (hold-out)"
+    split: holdout
+    all_of:                        # all conditions must hold in the same basin
+      - {metric: NSE, a: rf, op: gt, b: persistence}
+      - {metric: CSI_Q95, a: rf, op: ge, b: persistence}
+    pass: "Continue with RF as the twin's model."
+    fail: "Pivot: CP5 explains the failure on unseen years (per-year and per-basin errors); no new model is added."
+  D1_lstm:
+    title: "LSTM kept for development? (hold-out)"
+    split: holdout
+    any_of_deltas: [NSE, CSI_Q95]  # Delta LSTM - RF > 0 with the 90 % CI excluding 0
+    delta_model: lstm_minus_rf
+    pass: "LSTM is developed further next to RF."
+    fail: "LSTM is kept as a comparison only, with no further development."
+  D2:
+    title: "Alert level (decided on dev folds; hold-out reported)"
+    source: "results/cp3/results_v1_H7.csv"
+    condition: {metric: CSI_Q99, a: rf, op: gt, b: persistence}
+    pass: "RF beats persistence at Q99 in >= 2 basins: Q99 stays the operational alert threshold."
+    fail: "Operational alert set at Q95 (pre-alert); Q99 is still reported but not used as the alert threshold."
+    note: "Dev-fold numbers were already known from CP3: not a blind test. If the hold-out disagrees, the disagreement is reported and the dev-fold decision stays (29 years vs. 7)."
+  D3a:
+    title: "Input bottleneck: future precipitation (ablation, dev folds)"
+    variant: perfect_meteo
+    any_of:                        # Delta perfect_meteo - full, 90 % CI excluding 0 in this direction
+      - {metric: CSI_Q99, direction: positive}
+      - {metric: abs_peak_bias_Q99, direction: negative}
+    pass: "The twin is framed as needing a precipitation forecast."
+    fail: "Future precipitation is not shown to be the limiting input."
+  D3b:
+    title: "Model / loss bottleneck (ablation, dev folds)"
+    variant: perfect_meteo
+    condition: {metric: peak_bias_Q99, ci_high_below: 0.0}
+    pass: "Peaks stay under-predicted even with perfect future meteo: list model / loss options for CP5/CP6 with a time cost (not implemented)."
+    fail: "With perfect future meteo the peak bias is not clearly negative: no model / loss limitation shown."
+  D4:
+    title: "Zone transfer (basin 569, hold-out, informative)"
+    basin: 569
+    all_of:
+      - {metric: NSE, a: lstm, op: gt, b: persistence}
+      - {metric: CSI_Q95, a: lstm, op: ge, b: persistence}
+    pass: "Transferability to a new gauge is recorded as the LSTM's argument for CP5/CP6 (no development in CP4). D1 is unchanged."
+    fail: "No transfer advantage shown for the LSTM on the unseen zone."

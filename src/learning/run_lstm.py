@@ -58,7 +58,8 @@ def nh_config(cfg3: dict, fold, seed: int, run_parent: Path, epochs: int | None 
         "data_dir": str(data_dir),
         "train_basin_file": str(data_dir / "basins.txt"),
         "validation_basin_file": str(data_dir / "basins.txt"),   # unused: validate_every is not set
-        "test_basin_file": str(data_dir / "basins.txt"),
+        # CP4: the test basins may include basins never seen in training (unseen zone)
+        "test_basin_file": str(data_dir / nd.get("test_basin_file", "basins.txt")),
         "train_start_date": [fmt_date(s) for s, _ in fold.train_periods],
         "train_end_date": [fmt_date(e) for _, e in fold.train_periods],
         "test_start_date": fmt_date(fold.test_period[0]),
